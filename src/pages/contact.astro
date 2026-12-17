@@ -1,0 +1,31 @@
+---
+import SocialBadges from '@/components/hero/SocialBadges.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import { pages, site, social } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const options = [
+  { title: 'Hire me', text: 'I take on freelance projects through Upwork, where I am Top Rated.', url: social('upwork').url, action: 'Hire me on Upwork' },
+  { title: 'Collaborate', text: 'Have an open-source idea or something we could build together? LinkedIn is the best place to start.', url: social('linkedin').url, action: 'Message me on LinkedIn' },
+  { title: 'Ask a question', text: 'DevOps, AWS, freelancing, open source or help with a technical interview.', url: social('email').url, action: site.email },
+];
+---
+
+<BaseLayout title={pages.contact.title} description={pages.contact.description} og="contact">
+  <PageHeader title="Contact">Pick whichever suits what you need.</PageHeader>
+  <div class="wrap py-8">
+    <div class="divide-y divide-line border-y border-line">
+      {
+        options.map(({ title, text, url, action }, index) => (
+          <div class="grid items-center gap-4 py-7 md:grid-cols-[12rem_1fr_auto]">
+            <h2 class="text-xl">{title}</h2>
+            <p class="max-w-[55ch] text-muted">{text}</p>
+            <a class:list={['btn w-fit', index === 0 && 'btn-primary']} href={url}>{action}</a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <Section title="Find me online" id="social"><SocialBadges /></Section>
+</BaseLayout>

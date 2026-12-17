@@ -1,0 +1,32 @@
+---
+import Card from '@/components/Card.astro';
+import FilterChips from '@/components/FilterChips.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Todo from '@/components/Todo.astro';
+import { pages } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getWork, uniqueTags } from '@/lib/content';
+
+const work = await getWork();
+---
+
+<BaseLayout title={pages.work.title} description={pages.work.description} og="work">
+  <PageHeader title="Work">Projects I have built or contributed to, with the problem, the approach and the outcome.</PageHeader>
+  <div class="wrap py-8">
+    <FilterChips tags={uniqueTags(work)} label="Filter projects by tag" total={work.length} />
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        work.map(({ id, data }) => (
+          <li data-filter-item data-tags={data.tags.join('|')}>
+            <Card title={data.title} href={`/work/${id}/`} text={data.summary} meta={String(data.date.getUTCFullYear())} tags={data.tags} heading="h2" />
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-8"><Todo>Anand to share more projects with outcomes and links (work, open source, freelance).</Todo></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '@/scripts/filter';
+</script>

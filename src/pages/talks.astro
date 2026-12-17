@@ -1,0 +1,17 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import TalkList from '@/components/TalkList.astro';
+import { pages } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getTalks } from '@/lib/content';
+
+const talks = await getTalks();
+---
+
+<BaseLayout title={pages.talks.title} description={pages.talks.description} og="talks">
+  <PageHeader title="Talks">Talks, workshops and videos, with slides and recordings where I have them.</PageHeader>
+  <div class="wrap py-8">
+    <h2 class="sr-only">Sessions</h2>
+    <TalkList talks={talks} />
+  </div>
+</BaseLayout>

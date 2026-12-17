@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import PageHeader from '@/components/PageHeader.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import Section from '@/components/Section.astro';
+import Timeline from '@/components/Timeline.astro';
+import Todo from '@/components/Todo.astro';
+import { internships, pages, services, site, social } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { publicFileExists } from '@/lib/content';
+import { person } from '@/lib/schema';
+
+const internshipList = new Intl.ListFormat('en').format(internships);
+---
+
+<BaseLayout title={pages.about.title} description={pages.about.description} og="about" jsonLd={{ '@context': 'https://schema.org', ...person(Astro.site) }}>
+  <PageHeader title={`About ${site.name}`}>{site.title}, freelancer and open-source enthusiast.</PageHeader>
+
+  <div class="wrap grid items-start gap-10 py-10 md:grid-cols-[1.8fr_1fr]">
+    <div class="space-y-4 text-lg">
+      {site.bio.map((paragraph) => <p>{paragraph}</p>)}
+      <p>
+        I also founded <a class="link" href={social('youtube').url}>Unusual Engineer</a>, a YouTube channel where I am the instructor. Earlier on I completed four tech internships: {internshipList}.
+      </p>
+      <div class="pt-3">
+        {publicFileExists(site.cv) ? <a class="btn btn-primary" href={`/${site.cv}`} download>Download my CV (PDF)</a> : <Todo>Anand to add his CV as public/{site.cv}</Todo>}
+      </div>
+    </div>
+    {
+      publicFileExists(site.photo) ? (
+        <Image class="aspect-square w-full rounded-xl border border-line object-cover" src={`/${site.photo}`} width={480} height={480} alt={`Portrait of ${site.name}`} loading="eager" />
+      ) : (
+        <div class="grid aspect-square place-items-center rounded-xl border border-line bg-surface p-6">
+          <Todo>Anand to add his photo as public/{site.photo}</Todo>
+        </div>
+      )
+    }
+  </div>
+
+  <Section title="Quick facts" id="facts"><QuickFacts /></Section>
+  <Section title="Expertise" id="expertise">
+    <dl class="grid gap-x-10 gap-y-6 md:grid-cols-2">
+      {services.map(({ title, text }) => <div><dt class="text-lg font-semibold">{title}</dt><dd class="text-muted">{text}</dd></div>)}
+    </dl>
+  </Section>
+  <Section title="Experience" id="experience"><Timeline /></Section>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { getLocalWriting, getWriting } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const all = await getWriting();
+  return (await getLocalWriting()).map((post) => {
+    const shared = (other: typeof post) => other.data.tags.filter((tag) => post.data.tags.includes(tag)).length;
+    const related = all
+      .filter((other) => other.id !== post.id && shared(other) > 0)
+      .sort((a, b) => shared(b) - shared(a))
+      .slice(0, 3);
+    return { params: { slug: post.id }, props: { post, related } };
+  });
+}
+
+const { post, related } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<ArticleLayout post={post} headings={headings} related={related}><Content /></ArticleLayout>

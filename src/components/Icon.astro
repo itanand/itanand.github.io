@@ -1,0 +1,13 @@
+---
+import { iconPath } from '@/lib/icons';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className = 'size-4' } = Astro.props;
+const path = iconPath(name);
+if (!path) throw new Error(`Unknown icon "${name}"`);
+---
+
+<svg class:list={['shrink-0', className]} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={path}></path></svg>

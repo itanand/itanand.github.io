@@ -1,0 +1,14 @@
+---
+interface Props {
+  tags: string[];
+  label: string;
+  total: number;
+}
+const { tags, label, total } = Astro.props;
+---
+
+<div role="group" aria-label={label} class="flex flex-wrap gap-2" data-filter-chips>
+  <button type="button" class="chip" data-tag="" aria-pressed="true">All</button>
+  {tags.map((tag) => <button type="button" class="chip" data-tag={tag} aria-pressed="false">{tag}</button>)}
+</div>
+<p class="mt-4 min-h-6 text-sm text-muted" role="status" data-filter-status>Showing {total} of {total}</p>

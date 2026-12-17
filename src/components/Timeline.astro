@@ -1,0 +1,37 @@
+---
+import { formatMonth, getExperience } from '@/lib/content';
+
+const experience = await getExperience();
+---
+
+<ol class="ml-2 border-l border-line">
+  {
+    experience.map(({ data: { role, org, orgUrl, start, end, summary, highlights } }) => (
+      <li class="relative pb-9 pl-8 last:pb-0">
+        <span class:list={['absolute top-2 -left-[7px] size-3.5 rounded-full border-2', end ? 'border-line bg-bg' : 'border-coral bg-coral']} />
+        <p class="font-mono text-sm text-muted">
+          {formatMonth(start)} – {end ? formatMonth(end) : 'Present'}
+          {!end && <span class="ml-3 rounded-full bg-coral px-2.5 py-0.5 text-xs font-semibold text-on-coral">Now</span>}
+        </p>
+        <h3 class="mt-1 text-lg">{role}</h3>
+        <p class="text-base text-muted">
+          {orgUrl ? (
+            <a class="link" href={orgUrl}>
+              {org}
+            </a>
+          ) : (
+            org
+          )}
+        </p>
+        {summary && <p class="mt-2 max-w-[65ch] text-base">{summary}</p>}
+        {highlights.length > 0 && (
+          <ul class="mt-2 max-w-[65ch] list-disc space-y-1 pl-5 text-base">
+            {highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ol>

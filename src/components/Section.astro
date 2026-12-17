@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  id: string;
+  more?: { href: string; label: string };
+}
+const { title, id, more } = Astro.props;
+---
+
+<section class="wrap py-12 md:py-16" aria-labelledby={id}>
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <div>
+      <h2 id={id} class="text-2xl md:text-3xl">{title}</h2>
+      <div class="mt-3 h-1 w-14 rounded-full bg-linear-to-r from-coral to-purple"></div>
+    </div>
+    {more && <a class="link text-base" href={more.href}>{more.label}</a>}
+  </div>
+  <slot />
+</section>

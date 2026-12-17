@@ -1,0 +1,76 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import PostCard from '@/components/PostCard.astro';
+import Section from '@/components/Section.astro';
+import Tag from '@/components/Tag.astro';
+import { formatDate, readingTime } from '@/lib/content';
+import { person } from '@/lib/schema';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+  headings: MarkdownHeading[];
+  related: CollectionEntry<'writing'>[];
+}
+const { post, headings, related } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, cover, canonicalUrl, draft } = post.data;
+const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  image: new URL(`/og/writing/${post.id}.png`, Astro.site).href,
+  author: person(Astro.site),
+};
+---
+
+<BaseLayout title={title} description={description} og={`writing/${post.id}`} type="article" canonical={canonicalUrl} noindex={draft} jsonLd={jsonLd}>
+  <article class="wrap pt-14 pb-8" data-pagefind-body>
+    <a class="link text-base" href="/writing/" data-pagefind-ignore>All articles</a>
+    <h1 class="mt-6 max-w-[24ch] text-4xl md:text-5xl">{title}</h1>
+    <p class="mt-5 text-base text-muted">
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+      {updatedDate && <> · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
+      · {readingTime(post.body)} min read
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">{tags.map((tag) => <Tag>{tag}</Tag>)}</div>
+    {cover && <Image class="mt-10 rounded-xl border border-line" src={cover} alt="" widths={[480, 960, 1100]} sizes="(min-width: 1100px) 1060px, 95vw" loading="eager" />}
+    <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_16rem]">
+      {
+        toc.length > 1 && (
+          <nav aria-labelledby="toc" class="h-fit lg:sticky lg:top-24 lg:order-last" data-pagefind-ignore>
+            <h2 id="toc" class="text-base">
+              On this page
+            </h2>
+            <ul class="mt-3 space-y-2 border-l border-line text-sm">
+              {toc.map(({ depth, slug, text }) => (
+                <li class={depth === 3 ? 'pl-8' : 'pl-4'}>
+                  <a class="text-muted hover:text-ink hover:underline" href={`#${slug}`}>
+                    {text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <div class="prose min-w-0"><slot /></div>
+    </div>
+  </article>
+  {
+    related.length > 0 && (
+      <Section title="Related articles" id="related">
+        <div class="grid gap-4 md:grid-cols-3">
+          {related.map((item) => (
+            <PostCard post={item} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import Card from '@/components/Card.astro';
+import GithubStats from '@/components/GithubStats.astro';
+import SocialBadges from '@/components/hero/SocialBadges.astro';
+import TypingHero from '@/components/hero/TypingHero.astro';
+import PostCard from '@/components/PostCard.astro';
+import QuickFacts from '@/components/QuickFacts.astro';
+import Section from '@/components/Section.astro';
+import TalkList from '@/components/TalkList.astro';
+import TechGrid from '@/components/TechGrid.astro';
+import Timeline from '@/components/Timeline.astro';
+import { pages, services, site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getTalks, getWork, getWriting } from '@/lib/content';
+import { person } from '@/lib/schema';
+
+const featured = (await getWork()).filter(({ data }) => data.featured).slice(0, 3);
+const latest = (await getWriting()).slice(0, 3);
+const talks = (await getTalks()).slice(0, 2);
+---
+
+<BaseLayout title={pages.home.title} description={pages.home.description} jsonLd={{ '@context': 'https://schema.org', ...person(Astro.site) }}>
+  <TypingHero />
+  <nav class="wrap pb-6" aria-label="Social profiles"><SocialBadges /></nav>
+
+  <Section title="About me" id="about" more={{ href: '/about/', label: 'Full bio' }}>
+    <div class="grid gap-8 lg:grid-cols-[1fr_1.5fr]">
+      <div class="space-y-4">{site.bio.map((paragraph) => <p>{paragraph}</p>)}</div>
+      <QuickFacts />
+    </div>
+  </Section>
+
+  <Section title="What I do" id="services">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map(({ title, text }) => <div class="card"><h3 class="text-lg">{title}</h3><p class="mt-2 text-base leading-relaxed text-muted">{text}</p></div>)}
+    </div>
+  </Section>
+
+  <Section title="Tech stack" id="stack"><TechGrid /></Section>
+  <Section title="Experience" id="experience"><Timeline /></Section>
+  <Section title="On GitHub" id="github"><GithubStats /></Section>
+
+  <Section title="Featured work" id="work" more={{ href: '/work/', label: 'All work' }}>
+    <div class="grid gap-4 md:grid-cols-2">
+      {featured.map(({ id, data }) => <Card title={data.title} href={`/work/${id}/`} text={data.summary} tags={data.tags} />)}
+    </div>
+  </Section>
+
+  <Section title="Latest articles" id="articles" more={{ href: '/writing/', label: 'All articles' }}>
+    <div class="grid gap-4 md:grid-cols-3">{latest.map((post) => <PostCard post={post} />)}</div>
+  </Section>
+
+  <Section title="Talks and Unusual Engineer" id="talks" more={{ href: '/talks/', label: 'All talks' }}>
+    <TalkList talks={talks} />
+  </Section>
+</BaseLayout>

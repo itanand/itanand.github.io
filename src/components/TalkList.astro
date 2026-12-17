@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { social } from '@/data/site';
+import { formatDate } from '@/lib/content';
+import Tag from './Tag.astro';
+import Todo from './Todo.astro';
+
+interface Props {
+  talks: CollectionEntry<'talks'>[];
+}
+const { talks } = Astro.props;
+---
+
+{
+  talks.length > 0 ? (
+    <ul class="grid gap-4 md:grid-cols-2">
+      {talks.map(({ data }) => (
+        <li class="card">
+          <p class="font-mono text-xs text-muted">
+            {formatDate(data.date)} · {data.event}, {data.location}
+          </p>
+          <h3 class="mt-2 text-lg">{data.title}</h3>
+          <p class="mt-2 mb-4 text-base text-muted">{data.abstract}</p>
+          <div class="flex flex-wrap items-center gap-4 text-base">
+            <Tag>{data.type}</Tag>
+            {data.slides && (
+              <a class="link" href={data.slides} aria-label={`Slides for ${data.title}`}>
+                Slides
+              </a>
+            )}
+            {data.video && (
+              <a class="link" href={data.video} aria-label={`Video of ${data.title}`}>
+                Video
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <Todo>Anand to share his talks and Unusual Engineer videos (titles, dates, links).</Todo>
+  )
+}
+<p class="mt-6">
+  I founded Unusual Engineer and teach on its YouTube channel. <a class="link" href={social('youtube').url}>Visit the channel</a>
+</p>

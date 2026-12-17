@@ -1,0 +1,14 @@
+---
+import { render } from 'astro:content';
+import CaseStudyLayout from '@/layouts/CaseStudyLayout.astro';
+import { getWork } from '@/lib/content';
+
+export async function getStaticPaths() {
+  return (await getWork()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<CaseStudyLayout entry={entry}><Content /></CaseStudyLayout>

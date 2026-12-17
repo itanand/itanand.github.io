@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* light-dark() follows the system setting; the toggle overrides it through data-theme. */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme {
+  --color-*: initial;
+  --color-bg: light-dark(#ffffff, #0d1117);
+  --color-surface: light-dark(#f6f8fa, #151b23);
+  --color-line: light-dark(#d1d9e0, #30363d);
+  --color-ink: light-dark(#1f2328, #e6edf3);
+  --color-muted: light-dark(#57606a, #9da7b3);
+  /* Brand colours, for fills and decoration. */
+  --color-coral: #f74c4c;
+  --color-purple: #bb2acf;
+  /* Versions of the brand colours that reach 4.5:1 as text. */
+  --color-coral-text: light-dark(#c62828, #ff6b6b);
+  --color-purple-text: light-dark(#a31fb5, #dd85ea);
+  --color-on-coral: #0d1117;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg font-sans text-[1.0625rem] leading-[1.7] text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply leading-tight font-semibold text-balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-coral-text);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1100px] px-5;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-surface px-5 py-2 text-base font-semibold transition-colors hover:border-coral;
+  }
+  .btn-primary {
+    @apply border-coral bg-coral text-on-coral hover:bg-[#ff6b6b];
+  }
+  .link {
+    @apply text-coral-text underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .card {
+    @apply relative rounded-xl border border-line bg-surface p-5 transition;
+  }
+  .card-link {
+    @apply hover:-translate-y-0.5 hover:border-coral;
+  }
+  .card-link:hover {
+    box-shadow: 0 0 28px -10px var(--color-coral);
+  }
+  .chip {
+    @apply inline-flex min-h-9 cursor-pointer items-center rounded-full border border-line bg-surface px-4 text-sm hover:border-coral aria-pressed:border-coral aria-pressed:bg-coral aria-pressed:font-semibold aria-pressed:text-on-coral;
+  }
+
+  .prose {
+    @apply max-w-[70ch];
+  }
+  .prose > * + * {
+    margin-top: 1.25rem;
+  }
+  .prose > h2 {
+    @apply mt-12 text-2xl;
+  }
+  .prose > h2:first-child {
+    margin-top: 0;
+  }
+  .prose > h3 {
+    @apply mt-8 text-xl;
+  }
+  .prose a:not([class]) {
+    @apply text-coral-text underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .prose ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .prose ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .prose blockquote {
+    @apply border-l-2 border-purple pl-5 text-muted;
+  }
+  .prose :not(pre) > code {
+    @apply rounded bg-surface px-1.5 py-0.5 font-mono text-[0.9em];
+  }
+  .prose pre {
+    @apply overflow-x-auto rounded-xl border border-line p-5 font-mono text-sm leading-relaxed;
+  }
+  .prose table {
+    @apply block overflow-x-auto text-base;
+  }
+  .prose :is(th, td) {
+    @apply border border-line px-3 py-2 text-left;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .caret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

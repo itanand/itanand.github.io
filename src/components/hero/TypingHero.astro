@@ -1,0 +1,84 @@
+---
+import { site, social } from '@/data/site';
+
+const [firstLine] = site.taglines;
+---
+
+<section class="wrap grid items-center gap-10 pt-14 pb-10 md:pt-24 md:pb-14 lg:grid-cols-[1.25fr_1fr]">
+  <div class="min-w-0">
+    <p class="font-mono text-base text-purple-text">{site.greeting} <span aria-hidden="true">👋</span></p>
+    <h1 class="mt-4 text-4xl text-coral-text sm:text-5xl">
+      <span class="sr-only">{site.taglines.join(' ')}</span>
+      {/* Hidden copies of every line share one grid cell, so the tallest one reserves the height. */}
+      <span class="grid *:col-start-1 *:row-start-1" aria-hidden="true">
+        {site.taglines.map((line) => <span class="invisible">{line}&nbsp;</span>)}
+        <span><span id="typed" data-lines={JSON.stringify(site.taglines)}>{firstLine}</span><span class="caret ml-1 inline-block h-[0.9em] w-[3px] translate-y-[0.1em] bg-purple"></span></span>
+      </span>
+    </h1>
+    <p class="mt-5 max-w-[56ch] text-lg text-muted">{site.intro}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="/work/">View my work</a>
+      <a class="btn" href="/writing/">Read articles</a>
+      <a class="btn" href={social('upwork').url}>Hire me on Upwork</a>
+    </div>
+  </div>
+
+  <div class="min-w-0 overflow-hidden rounded-xl border border-line bg-surface">
+    <div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
+      <span class="size-3 rounded-full bg-coral"></span>
+      <span class="size-3 rounded-full bg-purple"></span>
+      <span class="size-3 rounded-full bg-muted"></span>
+      <span class="ml-2 font-mono text-xs text-muted">bash</span>
+      <button id="typing-toggle" type="button" hidden class="ml-auto min-h-6 cursor-pointer rounded px-2 font-mono text-xs text-muted hover:text-ink">Pause typing</button>
+    </div>
+    <pre class="p-5 font-mono text-sm leading-loose whitespace-pre-wrap"><code><span class="text-purple-text">$</span> cat index.html
+<span class="text-muted">&lt;</span><span class="text-coral-text">h1</span><span class="text-muted">&gt;</span> Hello world! <span class="text-muted">&lt;/</span><span class="text-coral-text">h1</span><span class="text-muted">&gt;</span>
+<span class="text-purple-text">$</span> whoami
+{site.handle}
+<span class="text-purple-text">$</span> cat role.txt
+{site.title}</code></pre>
+  </div>
+</section>
+
+<script>
+  const target = document.getElementById('typed');
+  const toggle = document.getElementById('typing-toggle');
+
+  if (target && toggle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Array.from keeps emoji intact when slicing by character.
+    const lines = (JSON.parse(target.dataset.lines ?? '[]') as string[]).map((line) => Array.from(line));
+    let line = 0;
+    let length = lines[0]?.length ?? 0;
+    let deleting = true;
+    let timer = 0;
+
+    const step = () => {
+      const chars = lines[line] ?? [];
+      length += deleting ? -1 : 1;
+      target.textContent = chars.slice(0, length).join('');
+      let delay = deleting ? 35 : 70;
+      if (!deleting && length >= chars.length) {
+        deleting = true;
+        delay = 2600;
+      } else if (deleting && length <= 0) {
+        deleting = false;
+        line = (line + 1) % lines.length;
+        delay = 350;
+      }
+      timer = window.setTimeout(step, delay);
+    };
+
+    timer = window.setTimeout(step, 2600);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const paused = timer === 0;
+      if (paused) {
+        step();
+      } else {
+        clearTimeout(timer);
+        timer = 0;
+      }
+      toggle.textContent = paused ? 'Pause typing' : 'Resume typing';
+    });
+  }
+</script>

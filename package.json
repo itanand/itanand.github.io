@@ -1,0 +1,45 @@
+{
+  "name": "itanand-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check && eslint .",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^6.0.3",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^6.4.8",
+    "satori": "^0.65.0",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.41.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.39.5",
+    "eslint-plugin-astro": "^1.7.0",
+    "pagefind": "^1.6.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "overrides": {
+    "sharp": "$sharp",
+    "esbuild": "^0.28.1",
+    "@tailwindcss/vite": {
+      "vite": "^7.3.0"
+    }
+  }
+}

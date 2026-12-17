@@ -1,0 +1,63 @@
+---
+import '@/styles/global.css';
+import poppinsRegular from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import poppinsSemibold from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
+import Footer from '@/components/Footer.astro';
+import Nav from '@/components/Nav.astro';
+import { site, social } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of the generated image under /og/, without the extension. */
+  og?: string;
+  type?: 'website' | 'article';
+  canonical?: string | undefined;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description, og = 'home', type = 'website', canonical, noindex = false, jsonLd } = Astro.props;
+const siteName = `${site.name} (${site.handle})`;
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${siteName}`;
+const url = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(`/og/${og}.png`, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[poppinsRegular, poppinsSemibold].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}'s articles`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={social('x').handle} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only z-30 rounded bg-coral px-4 py-2 font-semibold text-on-coral focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+    <Nav />
+    <main id="main" class="flex-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

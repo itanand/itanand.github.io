@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Tag from '@/components/Tag.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+const { id, data } = Astro.props.entry;
+const links = [
+  { href: data.links.live, label: 'View live site' },
+  { href: data.links.repo, label: 'View source' },
+  { href: data.links.writeup, label: 'Read the write-up' },
+].filter((link) => link.href);
+---
+
+<BaseLayout title={data.title} description={data.summary} og={`work/${id}`} noindex={data.draft}>
+  <article class="wrap pt-14 pb-8">
+    <a class="link text-base" href="/work/">All work</a>
+    <h1 class="mt-6 text-4xl md:text-5xl">{data.title}</h1>
+    <p class="mt-4 max-w-[62ch] text-lg text-muted">{data.summary}</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      {links.map(({ href, label }, index) => <a class:list={['btn', index === 0 && 'btn-primary']} href={href}>{label}</a>)}
+    </div>
+    {data.cover && <Image class="mt-10 rounded-xl border border-line" src={data.cover} alt={`Screenshot of ${data.title}`} widths={[480, 960, 1100]} sizes="(min-width: 1100px) 1060px, 95vw" loading="eager" />}
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_17rem]">
+      <dl class="card h-fit space-y-5 text-base lg:order-last">
+        <div><dt class="text-sm text-muted">Role</dt><dd>{data.role}</dd></div>
+        <div><dt class="text-sm text-muted">Started</dt><dd>{data.date.getUTCFullYear()}</dd></div>
+        {data.stack.length > 0 && <div><dt class="text-sm text-muted">Stack</dt><dd>{data.stack.join(', ')}</dd></div>}
+        <div><dt class="mb-1 text-sm text-muted">Tags</dt><dd class="flex flex-wrap gap-2">{data.tags.map((tag) => <Tag>{tag}</Tag>)}</dd></div>
+      </dl>
+      <div class="prose min-w-0"><slot /></div>
+    </div>
+  </article>
+</BaseLayout>

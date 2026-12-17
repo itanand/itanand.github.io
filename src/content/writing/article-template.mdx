@@ -1,0 +1,35 @@
+---
+title: "Article template: copy me"
+description: Shows every element an on-site article can use. It is a draft, so it only appears in the dev server.
+pubDate: 2026-12-15
+tags: [DevOps]
+draft: true
+---
+
+Copy this file, rename it (the file name becomes the URL), and set `draft: false` to publish. Headings at level two and three build the table of contents.
+
+## Code blocks
+
+```yaml
+name: deploy
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest # highlighted at build time
+```
+
+### Inline code
+
+Use `kubectl get pods` style for commands.
+
+## Lists, quotes and tables
+
+- Short points work best.
+- [Links](https://github.com/itanand) should say where they go.
+
+> Quotes are for other people's words.
+
+| Field | Required |
+|---|---|
+| `title` | Yes |
+| `cover` | No |

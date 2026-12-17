@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, writingUrl } from '@/lib/content';
+import Card from './Card.astro';
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+  heading?: 'h2' | 'h3';
+}
+const { post, heading = 'h3' } = Astro.props;
+const { title, description, pubDate, tags, externalUrl } = post.data;
+const host = externalUrl && new URL(externalUrl).hostname;
+const external = host?.endsWith('medium.com') ? 'Medium' : host;
+---
+
+<Card title={title} href={writingUrl(post)} text={description} meta={formatDate(pubDate)} tags={tags} external={external} heading={heading} />

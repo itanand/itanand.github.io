@@ -1,0 +1,87 @@
+---
+import { formatDate } from '@/lib/content';
+import type { GithubData } from '@/lib/github';
+
+interface Props {
+  data: NonNullable<GithubData['contributions']>;
+}
+const { total, weeks } = Astro.props.data;
+
+const CELL = 11;
+const STEP = 14;
+const TOP = 18;
+const LEVELS = [0, 1, 2, 3, 4];
+const days = weeks.flat();
+const toDate = (date: string) => new Date(`${date}T00:00:00Z`);
+const busiest = Math.max(1, ...days.map((day) => day.count));
+const level = (count: number) => Math.ceil((count / busiest) * 4);
+const monthOf = (week: number) => {
+  const first = weeks[week]?.[0];
+  return first ? toDate(first.date).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) : '';
+};
+
+// Label each month at its first week, dropping labels that would collide with the next one.
+const monthStarts = weeks.map((_, week) => week).filter((week) => monthOf(week) !== monthOf(week - 1));
+const labels = monthStarts.filter((week, i) => (monthStarts[i + 1] ?? weeks.length) - week >= 3);
+
+const perMonth = new Map<string, number>();
+for (const { date, count } of days) perMonth.set(date.slice(0, 7), (perMonth.get(date.slice(0, 7)) ?? 0) + count);
+---
+
+<figure>
+  <figcaption class="mb-4 text-base">
+    <strong>{total.toLocaleString('en')}</strong> contributions in the last year
+  </figcaption>
+  <div class="overflow-x-auto" tabindex="0" role="group" aria-label="Contribution heatmap, scrollable">
+    <svg class="heatmap" width={weeks.length * STEP} height={TOP + 7 * STEP} role="img" aria-label={`Daily contributions over the last year, ${total} in total. Monthly totals are listed below.`}>
+      {labels.map((week) => <text x={week * STEP} y="10">{monthOf(week)}</text>)}
+      {
+        weeks.map((week, x) =>
+          week.map(({ date, count }) => (
+            <rect x={x * STEP} y={TOP + toDate(date).getUTCDay() * STEP} width={CELL} height={CELL} rx="2" data-level={level(count)}>
+              <title>{`${count} on ${formatDate(toDate(date))}`}</title>
+            </rect>
+          )),
+        )
+      }
+    </svg>
+  </div>
+  <div class="mt-3 flex items-center gap-1.5 text-xs text-muted" aria-hidden="true">
+    Less
+    <svg class="heatmap" width={LEVELS.length * STEP} height={CELL}>
+      {LEVELS.map((value) => <rect x={value * STEP} width={CELL} height={CELL} rx="2" data-level={value} />)}
+    </svg>
+    More
+  </div>
+  <details class="mt-3 text-sm">
+    <summary class="w-fit cursor-pointer text-muted">Monthly totals</summary>
+    <table class="mt-2">
+      <thead><tr><th class="pr-8 text-left">Month</th><th class="text-right">Contributions</th></tr></thead>
+      <tbody class="tabular-nums">
+        {[...perMonth].map(([month, count]) => <tr><td class="pr-8">{month}</td><td class="text-right">{count}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
+</figure>
+
+<style>
+  .heatmap text {
+    fill: var(--color-muted);
+    font-size: 11px;
+  }
+  .heatmap rect {
+    fill: color-mix(in oklab, var(--color-coral) var(--strength, 0%), var(--color-line));
+  }
+  .heatmap rect[data-level='1'] {
+    --strength: 35%;
+  }
+  .heatmap rect[data-level='2'] {
+    --strength: 57%;
+  }
+  .heatmap rect[data-level='3'] {
+    --strength: 79%;
+  }
+  .heatmap rect[data-level='4'] {
+    --strength: 100%;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import FilterChips from '@/components/FilterChips.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import PostCard from '@/components/PostCard.astro';
+import { pages, social } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getWriting, uniqueTags, writingUrl } from '@/lib/content';
+
+const posts = await getWriting();
+---
+
+<BaseLayout title={pages.writing.title} description={pages.writing.description} og="writing">
+  <PageHeader title="Writing">
+    Notes on what I am learning and building. Older posts are on <a class="link" href={social('medium').url}>my Medium profile</a>.
+  </PageHeader>
+  <div class="wrap py-8">
+    <label class="mb-5 block max-w-md">
+      <span class="mb-1.5 block text-sm text-muted">Search articles</span>
+      <input type="search" data-filter-search class="h-11 w-full rounded-lg border border-muted bg-surface px-4" autocomplete="off" />
+    </label>
+    <FilterChips tags={uniqueTags(posts)} label="Filter articles by tag" total={posts.length} />
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        posts.map((post) => (
+          <li data-filter-item data-tags={post.data.tags.join('|')} data-url={writingUrl(post)}>
+            <PostCard post={post} heading="h2" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<script>
+  import '@/scripts/filter';
+</script>

@@ -1,0 +1,77 @@
+---
+import { social } from '@/data/site';
+import { githubData } from '@/lib/github';
+import Card from './Card.astro';
+import ContributionHeatmap from './ContributionHeatmap.astro';
+import Todo from './Todo.astro';
+
+const data = await githubData;
+const contributions = data?.contributions;
+const stats = data
+  ? [
+      { label: 'Original repos', value: data.repoCount },
+      { label: 'Stars earned', value: data.stars },
+      { label: 'Followers', value: data.followers },
+      ...(contributions ? [{ label: 'Commits, last year', value: contributions.commits }] : []),
+    ]
+  : [];
+const mostUsed = Math.max(1, ...(data?.languages.map((language) => language.repos) ?? []));
+---
+
+{
+  data ? (
+    <div class="grid gap-4">
+      <dl class:list={['grid gap-4', contributions ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-3']}>
+        {stats.map(({ label, value }) => (
+          <div class="card flex flex-col-reverse justify-end">
+            <dt class="text-sm text-muted">{label}</dt>
+            <dd class="text-3xl font-semibold">{value.toLocaleString('en')}</dd>
+          </div>
+        ))}
+      </dl>
+      {contributions ? (
+        <div class="card min-w-0">
+          <ContributionHeatmap data={contributions} />
+        </div>
+      ) : (
+        <Todo>set GITHUB_TOKEN in the build environment to show the contribution heatmap, commit total and pinned repos.</Todo>
+      )}
+      <div class="grid gap-4 lg:grid-cols-[1fr_2fr]">
+        <div class="card">
+          <h3 class="text-lg">Top languages</h3>
+          <p class="text-sm text-muted">By number of original repos</p>
+          <ul class="mt-5 space-y-4">
+            {data.languages.map(({ name, repos }) => (
+              <li class="text-sm">
+                <div class="flex justify-between">
+                  <span>{name}</span>
+                  <span class="text-muted tabular-nums">{repos}</span>
+                </div>
+                <div class="mt-1.5 h-2 rounded-r bg-coral" style={`width:${(repos / mostUsed) * 100}%`} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex min-w-0 flex-col">
+          <h3 class="mb-3 text-lg">{data.pinned ? 'Pinned repositories' : 'Most starred repositories'}</h3>
+          <div class="grid flex-1 gap-4 sm:grid-cols-2">
+            {data.repos.map((repo) => (
+              <Card
+                heading="h4"
+                title={repo.name}
+                href={repo.url}
+                text={repo.description ?? ''}
+                meta={[repo.language, `${repo.stars} ${repo.stars === 1 ? 'star' : 'stars'}`].filter(Boolean).join(' · ')}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <p class="card">
+      GitHub could not be reached when this page was built. See
+      <a class="link" href={social('github').url}>my GitHub profile</a> instead.
+    </p>
+  )
+}

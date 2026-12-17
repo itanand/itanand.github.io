@@ -1,0 +1,39 @@
+---
+import Tag from './Tag.astro';
+
+interface Props {
+  title: string;
+  href: string;
+  text: string;
+  meta?: string;
+  tags?: string[];
+  /** Name of the other site, when the card links away. */
+  external?: string | undefined;
+  heading?: 'h2' | 'h3' | 'h4';
+}
+const { title, href, text, meta, tags = [], external, heading: Heading = 'h3' } = Astro.props;
+---
+
+<article class="card card-link flex h-full flex-col">
+  {meta && <p class="mb-2 font-mono text-xs text-muted">{meta}</p>}
+  <Heading class="text-lg [overflow-wrap:anywhere]">
+    <a href={href} class="after:absolute after:inset-0 after:rounded-xl">
+      {title}{external && <span class="sr-only"> (on {external})</span>}
+    </a>
+  </Heading>
+  <p class="mt-2 text-base leading-relaxed text-muted">{text}</p>
+  {
+    (tags.length > 0 || external) && (
+      <div class="mt-auto flex flex-wrap items-center gap-2 pt-4">
+        {tags.map((tag) => (
+          <Tag>{tag}</Tag>
+        ))}
+        {external && (
+          <span class="ml-auto text-xs text-purple-text" aria-hidden="true">
+            {external} ↗
+          </span>
+        )}
+      </div>
+    )
+  }
+</article>

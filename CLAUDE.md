@@ -48,7 +48,6 @@ Seasoned Sr. DevOps Engineer with expertise in open-source technologies, softwar
 | Role | Organization | Period |
 |---|---|---|
 | DevOps Engineer | 8848 Digital LLP | Aug 2023 – Present |
-| Open Source Advocate | Collegepur | Jan 2024 – Present |
 | DevOps Engineer & Developer Advocate | CloudPlinth Technologies Pvt Ltd | May 2023 – Aug 2023 |
 | Software Engineer, Infra / DevOps | HeaTRec Solutions Pvt Ltd | May 2022 – Aug 2023 |
 | Freelancer (Top Rated) | Upwork | Mar 2020 – 2021 |

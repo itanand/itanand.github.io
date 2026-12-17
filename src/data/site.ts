@@ -1,7 +1,7 @@
 /** Single source of truth for personal details, navigation and page metadata. */
 
 export interface Social {
-  id: 'linkedin' | 'x' | 'medium' | 'instagram' | 'email' | 'topmate' | 'github';
+  id: 'linkedin' | 'x' | 'medium' | 'instagram' | 'email' | 'youtube' | 'github';
   label: string;
   handle: string;
   url: string;
@@ -74,7 +74,7 @@ export const socials: Social[] = [
   { id: 'instagram', label: 'Instagram', handle: '@data.integer', url: 'https://instagram.com/itanand.data' },
   { id: 'email', label: 'Email', handle: 'Say hello', url: `mailto:${site.email}` },
   // TODO: confirm. The documented URL (/channel/unusualengineer) returns 404; this handle resolves.
-  { id: 'Topmate', label: 'Topmate', handle: 'Itanand', url: 'https://topmate.io/itanand' },
+  { id: 'yotube', label: 'Topmate', handle: 'Itanand', url: 'https://topmate.io/itanand' },
   { id: 'github', label: 'GitHub', handle: 'itanand', url: 'https://github.com/itanand' },
 ];
 

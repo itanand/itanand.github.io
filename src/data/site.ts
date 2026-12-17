@@ -39,8 +39,8 @@ export const site = {
   cv: 'Anand-CV.pdf',
   location: { locality: 'Motihari', region: 'Bihar', country: 'IN' },
   alumniOf: 'Rajasthan Technical University',
-  /** Google Search Console "HTML tag" verification code (the content value only). TODO: Anand to add. */
-  googleSiteVerification: '',
+  /** Google Search Console "HTML tag" verification code (the content value only). */
+  googleSiteVerification: 'lchCOMV6Uw1AKHrN8VrIhpgoNzgHU_qmUVR-7g5iiGE',
 } as const;
 
 /** Topics for search engines (JSON-LD knowsAbout). Keep to things Anand actually works with. */

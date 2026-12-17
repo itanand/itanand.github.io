@@ -26,11 +26,11 @@ export const site = {
   /** Hero headline lines; the first one is shown when animation is off. */
   taglines: ["I'm Anand Mohan.", 'I build cloud platforms.', 'I automate infrastructure.', 'I ship software reliably.'],
   intro:
-    'I am a Sr. DevOps Engineer and platform engineer. I build reliable infrastructure, automate operations and make tools that make software delivery easier for engineering teams. By day I am at 8848 Digital LLP.',
+    'I am a Senior DevOps Engineer and Platform Engineer passionate about building reliable infrastructure, automating operations, and creating tools that simplify software delivery for engineering teams.',
   bio: [
-    'I am a DevOps and Platform Engineering professional with 5+ years of experience across DevOps, cloud infrastructure, software development and ERP platforms. I work where infrastructure, automation, development and operations meet.',
-    'At 8848 Digital LLP I independently designed and built Launchpad, an internal platform for infrastructure provisioning, application deployment, cloud operations, monitoring, security workflows and AI-assisted incident investigation. I enjoy turning repetitive engineering work into reusable tools and platforms.',
-    'Beyond engineering, I share what I learn through technical writing, blogging and public speaking, at DevFest Motihari, GDG Cloud Motihari, a Docker community event in Bengaluru and T-Hub Hyderabad. I am 3x AWS Certified and keep learning where Platform Engineering, cloud, DevSecOps and AI meet.',
+    'I am a Senior DevOps Engineer and Platform Engineering professional with 5+ years of experience across cloud infrastructure, DevOps, software development, automation and ERP platforms. I enjoy building reliable systems, simplifying complex operations and creating tools that improve the software delivery experience for engineering teams.',
+    'At 8848 Digital LLP, I independently designed and built Launchpad, an internal engineering platform focused on infrastructure provisioning, application deployment, cloud operations, monitoring, security workflows and AI-assisted incident investigation. My work revolves around transforming repetitive operational tasks into automated, scalable and reusable engineering platforms.',
+    'Beyond engineering, I actively contribute to the developer community through technical writing, blogging and public speaking. I have shared my experiences at DevFest Motihari, GDG Cloud Motihari, a Docker community event in Bengaluru and T-Hub Hyderabad. I am 3x AWS Certified and continuously explore the intersection of Platform Engineering, Cloud, DevSecOps, automation and AI.',
   ],
   email: 'hey.itanand@gmail.com',
   employer: { name: '8848 Digital LLP', url: 'https://8848digital.com/' },

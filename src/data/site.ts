@@ -74,7 +74,7 @@ export const socials: Social[] = [
   { id: 'instagram', label: 'Instagram', handle: '@data.integer', url: 'https://instagram.com/itanand.data' },
   { id: 'email', label: 'Email', handle: 'Say hello', url: `mailto:${site.email}` },
   // TODO: confirm. The documented URL (/channel/unusualengineer) returns 404; this handle resolves.
-  { id: 'yotube', label: 'Topmate', handle: 'Itanand', url: 'https://topmate.io/itanand' },
+  { id: 'yotube', label: 'Yotube', handle: 'Itanand', url: 'https://youtube.com/itanand' },
   { id: 'github', label: 'GitHub', handle: 'itanand', url: 'https://github.com/itanand' },
 ];
 

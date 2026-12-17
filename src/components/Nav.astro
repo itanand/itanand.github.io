@@ -1,5 +1,5 @@
 ---
-import { nav, site } from '@/data/site';
+import { nav, navLabel, site } from '@/data/site';
 
 const current = Astro.url.pathname;
 const isCurrent = (path: string) => current.startsWith(path);
@@ -10,17 +10,17 @@ const isCurrent = (path: string) => current.startsWith(path);
     <a href="/" class="mr-auto font-mono font-semibold" aria-label={`~/${site.handle}, home`}>
       <span class="text-coral-text">~/</span>{site.handle}
     </a>
-    <nav aria-label="Main" class="hidden md:block">
+    <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex gap-1">
         {
-          nav.map(({ path, title }) => (
+          nav.map((page) => (
             <li>
               <a
-                href={path}
-                aria-current={isCurrent(path) ? 'page' : undefined}
+                href={page.path}
+                aria-current={isCurrent(page.path) ? 'page' : undefined}
                 class="rounded-md px-3 py-2 text-[0.95rem] text-muted hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-coral-text"
               >
-                {title}
+                {navLabel(page)}
               </a>
             </li>
           ))
@@ -44,7 +44,7 @@ const isCurrent = (path: string) => current.startsWith(path);
         <circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
       </svg>
     </button>
-    <details class="group md:hidden">
+    <details class="group lg:hidden">
       <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-md [&::-webkit-details-marker]:hidden">
         <span class="sr-only">Menu</span>
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -55,10 +55,10 @@ const isCurrent = (path: string) => current.startsWith(path);
       <nav aria-label="Mobile" class="absolute inset-x-0 top-16 border-b border-line bg-bg py-3">
         <ul class="wrap">
           {
-            nav.map(({ path, title }) => (
+            nav.map((page) => (
               <li>
-                <a href={path} aria-current={isCurrent(path) ? 'page' : undefined} class="block py-3 aria-[current=page]:font-semibold aria-[current=page]:text-coral-text">
-                  {title}
+                <a href={page.path} aria-current={isCurrent(page.path) ? 'page' : undefined} class="block py-3 aria-[current=page]:font-semibold aria-[current=page]:text-coral-text">
+                  {navLabel(page)}
                 </a>
               </li>
             ))

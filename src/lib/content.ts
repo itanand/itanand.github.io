@@ -44,6 +44,14 @@ export const publicFileExists = (file: string) => existsSync(join(process.cwd(),
 export const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
+/** A talk's date, shown only as precisely as it is known. */
+export const formatTalkDate = (date: Date, precision: 'day' | 'month' | 'year') =>
+  precision === 'year'
+    ? String(date.getUTCFullYear())
+    : precision === 'month'
+      ? date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+      : formatDate(date);
+
 export const formatMonth = (value: string) =>
   /^\d{4}$/.test(value)
     ? value

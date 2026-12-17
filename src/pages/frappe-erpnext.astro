@@ -1,0 +1,105 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import Tag from '@/components/Tag.astro';
+import { pages, site, social } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { person } from '@/lib/schema';
+
+/** Everything here comes from Anand's experience at 8848 Digital LLP (LinkedIn, Dec 2026). */
+const help = [
+  { title: 'ERPNext and Frappe setup', text: 'Development, staging and production environments for Frappe and ERPNext, on AWS, Azure or other hosts, in two-tier or three-tier layouts.' },
+  { title: 'Hosting and deployment', text: 'Containerised deployments with Docker and Portainer, servers you run yourself, or Frappe Cloud.' },
+  { title: 'CI/CD for Frappe apps', text: 'Pipelines that build and deploy custom Frappe apps, plus containerised React and Next.js front ends, instead of manual bench commands.' },
+  { title: 'Upgrades', text: 'ERPNext and Frappe version upgrades for production sites, planned around your users.' },
+  { title: 'Backups and disaster recovery', text: 'Backup strategies and a disaster recovery plan for when a server or database fails.' },
+  { title: 'Performance and database reliability', text: 'MariaDB and Redis tuning, monitoring and the day-to-day operations that keep a busy ERP fast.' },
+  { title: 'Security hardening', text: 'Server hardening, security scanning and patching. Urgent security fixes are part of the job.' },
+  { title: 'Automation', text: 'I built Launchpad, which automates Frappe and ERPNext environment setup and deployment with Ansible and Terraform.' },
+];
+
+const layouts = [
+  { name: 'Single server', text: 'Frappe web workers, background workers, the scheduler, Redis and MariaDB on one machine. Fine for development and small teams.' },
+  { name: 'Two-tier', text: 'The application (Frappe, workers, Redis) on one server and MariaDB on its own. The database gets dedicated resources and its own backups.' },
+  { name: 'Three-tier', text: 'A separate web and proxy layer in front of the application servers, then the database tier. Room to scale the app servers and isolate each layer.' },
+];
+
+const stack = ['Frappe Framework', 'ERPNext', 'Frappe Cloud', 'MariaDB', 'Redis', 'Docker', 'Portainer', 'Jenkins', 'Ansible', 'Terraform', 'AWS', 'Azure'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person(Astro.site),
+    {
+      '@type': 'Service',
+      name: 'Frappe and ERPNext setup, hosting and DevOps',
+      serviceType: 'ERPNext and Frappe infrastructure',
+      description: pages.erpnext.description,
+      provider: { '@id': Astro.site ? new URL('/#person', Astro.site).href : undefined },
+      url: Astro.site ? new URL(pages.erpnext.path, Astro.site).href : undefined,
+    },
+  ],
+};
+---
+
+<BaseLayout title={pages.erpnext.title} description={pages.erpnext.description} og="erpnext" jsonLd={jsonLd}>
+  <PageHeader title="Frappe and ERPNext setup, hosting and DevOps">
+    I run Frappe and ERPNext infrastructure in production at {site.employer.name}, from developer environments to production servers. If you need an ERPNext setup, a deployment pipeline for your Frappe apps or a sturdier production stack, this is the work I do every day.
+  </PageHeader>
+  <div class="wrap flex flex-wrap gap-3 pb-4">
+    <a class="btn btn-primary" href={social('email').url}>Discuss your ERPNext setup</a>
+    <a class="btn" href="/work/launchpad/">See Launchpad</a>
+  </div>
+
+  <Section title="What I can help with" id="help">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        help.map(({ title, text }) => (
+          <li class="card">
+            <h3 class="text-lg">{title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-muted">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="How a Frappe deployment is laid out" id="layouts">
+    <p class="mb-6 max-w-[70ch] text-muted">
+      Most ERPNext sites fit one of three shapes. Picking the right one early saves a migration later. I design and run two-tier and three-tier setups.
+    </p>
+    <ol class="grid gap-4 md:grid-cols-3">
+      {
+        layouts.map(({ name, text }, index) => (
+          <li class:list={['card', index > 0 && 'card-featured']}>
+            <p class="font-mono text-xs text-purple-text">0{index + 1}</p>
+            <h3 class="mt-1 text-lg">{name}</h3>
+            <p class="mt-2 text-base leading-relaxed text-muted">{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section title="Tools I use" id="tools">
+    <ul class="flex flex-wrap gap-2">
+      {
+        stack.map((item) => (
+          <li>
+            <Tag>{item}</Tag>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section title="Need help with ERPNext or Frappe infrastructure?" id="contact">
+    <p class="max-w-[65ch] text-muted">
+      Tell me what you run today, where it is hosted and what is hurting. I will tell you honestly whether I can help.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={social('email').url}>Get in touch</a>
+      <a class="btn" href={social('linkedin').url}>Message me on LinkedIn</a>
+    </div>
+  </Section>
+</BaseLayout>

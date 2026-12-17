@@ -6,7 +6,7 @@ import { renderOgImage } from '@/lib/og';
 export async function getStaticPaths() {
   const fixed = Object.entries(pages).map(([slug, { title }]) => ({
     slug,
-    title: slug === 'home' ? site.taglines[1] : title,
+    title: slug === 'home' ? site.title : title,
   }));
   const work = (await getWork()).map(({ id, data }) => ({ slug: `work/${id}`, title: data.title }));
   const writing = (await getLocalWriting()).map(({ id, data }) => ({ slug: `writing/${id}`, title: data.title }));

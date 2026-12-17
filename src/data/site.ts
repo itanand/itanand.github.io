@@ -16,31 +16,63 @@ export interface StackItem {
 export const resourceCategories = ['DevOps', 'AWS', 'Security', 'Interview prep', 'Freelancing'] as const;
 
 export const site = {
-  name: 'Anand',
+  name: 'Anand Mohan',
+  /** Short name for friendly copy. */
+  firstName: 'Anand',
   handle: 'itanand',
   title: 'Sr. DevOps Engineer & Platform Engineer',
-  greeting: 'Hola, I am Anand',
-  taglines: ['Hi 👋, I am Anand.', 'A Platform Engineer & a DevSecOps Learner'],
+  /** Eyebrow line above the hero headline. */
+  greeting: 'Senior DevOps & Platform Engineer',
+  /** Hero headline lines; the first one is shown when animation is off. */
+  taglines: ["I'm Anand Mohan.", 'I build cloud platforms.', 'I automate infrastructure.', 'I ship software reliably.'],
   intro:
     'I am a Sr. DevOps Engineer and platform engineer. I build reliable infrastructure, automate operations and make tools that make software delivery easier for engineering teams. By day I am at 8848 Digital LLP.',
   bio: [
-    'I am a DevOps and Platform Engineering professional with 4+ years of experience across DevOps, cloud infrastructure, software development and ERP platforms. I work where infrastructure, automation, development and operations meet.',
+    'I am a DevOps and Platform Engineering professional with 5+ years of experience across DevOps, cloud infrastructure, software development and ERP platforms. I work where infrastructure, automation, development and operations meet.',
     'At 8848 Digital LLP I independently designed and built Launchpad, an internal platform for infrastructure provisioning, application deployment, cloud operations, monitoring, security workflows and AI-assisted incident investigation. I enjoy turning repetitive engineering work into reusable tools and platforms.',
-    'Beyond engineering, I share what I learn through technical writing, blogging and public speaking, including a session at DevFest Motihari 2026. I am 3x AWS Certified and keep learning where Platform Engineering, cloud, DevSecOps and AI meet.',
+    'Beyond engineering, I share what I learn through technical writing, blogging and public speaking, at DevFest Motihari, GDG Cloud Motihari, a Docker community event in Bengaluru and T-Hub Hyderabad. I am 3x AWS Certified and keep learning where Platform Engineering, cloud, DevSecOps and AI meet.',
   ],
   email: 'hey.itanand@gmail.com',
   employer: { name: '8848 Digital LLP', url: 'https://8848digital.com/' },
   /** Files in /public. Pages show a TODO placeholder until they exist. */
   photo: 'images/anand.jpg',
   cv: 'Anand-CV.pdf',
+  location: { locality: 'Motihari', region: 'Bihar', country: 'IN' },
+  alumniOf: 'Rajasthan Technical University',
+  /** Google Search Console "HTML tag" verification code (the content value only). TODO: Anand to add. */
+  googleSiteVerification: '',
 } as const;
+
+/** Topics for search engines (JSON-LD knowsAbout). Keep to things Anand actually works with. */
+export const expertise = [
+  'DevOps',
+  'Platform Engineering',
+  'Frappe Framework',
+  'ERPNext',
+  'ERPNext setup and hosting',
+  'Frappe Cloud',
+  'Amazon Web Services (AWS)',
+  'Microsoft Azure',
+  'Google Cloud',
+  'Docker',
+  'Kubernetes',
+  'Terraform',
+  'Ansible',
+  'Jenkins',
+  'CI/CD',
+  'MariaDB',
+  'Redis',
+  'DevSecOps',
+  'Site Reliability Engineering',
+  'Open source',
+];
 
 export const socials: Social[] = [
   { id: 'linkedin', label: 'LinkedIn', handle: 'itanand', url: 'https://www.linkedin.com/in/itanand/' },
   { id: 'x', label: 'X', handle: '@itanand_', url: 'https://x.com/itanand_' },
   { id: 'medium', label: 'Medium', handle: '@itanand', url: 'https://medium.com/@itanand' },
   { id: 'instagram', label: 'Instagram', handle: '@data.integer', url: 'https://instagram.com/data.integer' },
-  { id: 'email', label: 'Email', handle: site.email, url: `mailto:${site.email}` },
+  { id: 'email', label: 'Email', handle: 'Say hello', url: `mailto:${site.email}` },
   // TODO: confirm. The documented URL (/channel/unusualengineer) returns 404; this handle resolves.
   { id: 'youtube', label: 'YouTube', handle: 'Unusual Engineer', url: 'https://www.youtube.com/@unusualengineer' },
   { id: 'github', label: 'GitHub', handle: 'itanand', url: 'https://github.com/itanand' },
@@ -53,20 +85,20 @@ export function social(id: Social['id']): Social {
 }
 
 export const quickFacts = [
-  { emoji: '🌱', label: 'Currently working at', value: '8848 Digital LLP, as a DevOps Engineer' },
-  { emoji: '☁️', label: 'Certified', value: '3x AWS Certified' },
-  { emoji: '📚', label: 'Currently learning', value: 'Securing DevOps processes (DevSecOps) and Golang' },
-  { emoji: '💬', label: 'Ask me about', value: 'Platform engineering, DevOps, AWS, Frappe/ERPNext infrastructure, freelancing, open source, technical interviews' },
-  { emoji: '🤝', label: 'Open to', value: 'Collaboration, best started on LinkedIn' },
-  { emoji: '⚡', label: 'Fun fact', value: 'Life is already fun.' },
+  { label: 'Currently', value: 'DevOps Engineer at 8848 Digital LLP' },
+  { label: 'Certified', value: '3x AWS Certified' },
+  { label: 'Speaking', value: 'DevFest, GDG Cloud, Docker community and T-Hub events' },
+  { label: 'Learning', value: 'DevSecOps and Golang' },
+  { label: 'Ask me about', value: 'Platform engineering, DevOps, AWS, Frappe/ERPNext infrastructure, open source, technical interviews' },
+  { label: 'Open to', value: 'Collaboration, best started on LinkedIn' },
 ];
 
-/** Numbers for the hero stats strip. From Anand's LinkedIn profile (Dec 2026). */
+/** Numbers for the hero stats strip. */
 export const stats = [
-  { value: '4+', label: 'years in DevOps and cloud' },
+  { value: '5+', label: 'years in DevOps and cloud' },
   { value: '3x', label: 'AWS Certified' },
   { value: '30+', label: 'DevOps interviews conducted' },
-  { value: '4.7k+', label: 'LinkedIn followers' },
+  { value: '4+', label: 'talks at tech community events' },
 ];
 
 export interface Certification {
@@ -86,11 +118,11 @@ export const certifications: Certification[] = [
 
 export const certificationsUrl = 'https://www.linkedin.com/in/itanand/details/certifications/';
 
-export const services = [
+export const services: { title: string; text: string; href?: string }[] = [
   { title: 'Platform engineering', text: 'I build internal tools and self-service capabilities that make infrastructure and application management simpler.' },
   { title: 'Cloud and infrastructure', text: 'I design and run cloud infrastructure across AWS, Azure and other hosting environments.' },
   { title: 'DevOps and automation', text: 'I build CI/CD pipelines, infrastructure automation and deployment workflows with Docker, Kubernetes, Ansible, Terraform and Jenkins.' },
-  { title: 'Frappe / ERPNext infrastructure', text: 'I handle ERP deployments, upgrades, backups, performance, database reliability and production operations.' },
+  { title: 'Frappe / ERPNext infrastructure', text: 'I handle ERP deployments, upgrades, backups, performance, database reliability and production operations.', href: '/frappe-erpnext/' },
 ];
 
 /** From Anand's LinkedIn profile. AWS and Azure have no simple-icons entry, so they show a monogram. */
@@ -120,13 +152,17 @@ export const internships = ['CCTech', 'Varada', 'Zenrays', 'WERP India'];
 
 /** Title and description for every fixed page. Also used to generate the social preview images. */
 export const pages = {
-  home: { path: '/', title: 'Anand (itanand), Sr. DevOps Engineer', description: 'Sr. DevOps and platform engineer working with AWS, Kubernetes, Terraform and Frappe/ERPNext infrastructure. 3x AWS Certified. See my work, talks and articles.' },
-  about: { path: '/about/', title: 'About', description: 'Who Anand is: Sr. DevOps and platform engineer, 3x AWS Certified, speaker and founder of Unusual Engineer. Bio, expertise and experience timeline.' },
-  work: { path: '/work/', title: 'Work', description: 'Projects and open-source contributions by Anand, with the problem, approach and outcome of each one.' },
-  writing: { path: '/writing/', title: 'Writing', description: 'Articles by Anand on DevOps, AI, security and Forward Deployed Engineering.' },
-  talks: { path: '/talks/', title: 'Talks', description: 'Talks, workshops and Unusual Engineer videos by Anand.' },
-  resources: { path: '/resources/', title: 'Resources', description: 'Resources picked by Anand for DevOps, AWS, security, interview prep and freelancing.' },
-  contact: { path: '/contact/', title: 'Contact', description: 'Get in touch with Anand by email at hey.itanand@gmail.com or on LinkedIn.' },
+  home: { path: '/', title: 'Anand Mohan (itanand) | DevOps Engineer for Frappe, ERPNext, AWS and Kubernetes', description: 'Anand Mohan (itanand), Senior DevOps and platform engineer with 5+ years in Frappe and ERPNext setup and hosting, AWS, Kubernetes, Terraform and CI/CD.' },
+  about: { path: '/about/', title: 'About', description: 'About Anand Mohan (itanand): Senior DevOps and platform engineer, Frappe/ERPNext infrastructure specialist, 3x AWS Certified and tech speaker.' },
+  erpnext: { path: '/frappe-erpnext/', title: 'Frappe & ERPNext Setup, Hosting and DevOps', description: 'ERPNext and Frappe setup, hosting, CI/CD, upgrades, backups and performance by Anand Mohan, a DevOps engineer who runs Frappe infrastructure in production.' },
+  work: { path: '/work/', title: 'Work', description: 'Projects by Anand Mohan: Launchpad, DevOps Interview Prep and open-source DevOps work, with the problem, approach and outcome of each.' },
+  writing: { path: '/writing/', title: 'Writing', description: 'Articles by Anand Mohan on DevOps, AI, security and Forward Deployed Engineering.' },
+  talks: { path: '/talks/', title: 'Talks', description: 'Talks by Anand Mohan at DevFest, GDG Cloud Motihari, Docker community and T-Hub events, on cloud, open source and AI.' },
+  resources: { path: '/resources/', title: 'Resources', description: 'DevOps, AWS, security and interview prep resources picked by Anand Mohan.' },
+  contact: { path: '/contact/', title: 'Contact', description: 'Contact Anand Mohan (itanand) about DevOps, platform engineering or Frappe/ERPNext infrastructure, by email or LinkedIn.' },
 } as const;
 
-export const nav = [pages.about, pages.work, pages.writing, pages.talks, pages.resources, pages.contact];
+export const nav = [pages.about, pages.erpnext, pages.work, pages.writing, pages.talks, pages.resources, pages.contact];
+
+/** Short labels for the nav, where a page title is too long. */
+export const navLabel = (page: { path: string; title: string }) => (page.path === pages.erpnext.path ? 'ERPNext' : page.title);

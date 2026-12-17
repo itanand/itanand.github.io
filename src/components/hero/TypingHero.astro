@@ -22,7 +22,7 @@ const session: { cmd: string; out: string[] }[] = [
 
   <section class="wrap grid items-center gap-10 pt-14 pb-10 md:pt-24 md:pb-12 lg:grid-cols-[1.25fr_1fr]">
     <div class="min-w-0">
-      <p class="font-mono text-base text-purple-text">{site.greeting} <span aria-hidden="true">👋</span></p>
+      <p class="font-mono text-sm tracking-wider text-purple-text uppercase">{site.greeting}</p>
       <h1 class="mt-4 text-4xl text-coral-text sm:text-5xl">
         <span class="sr-only">{site.taglines.join(' ')}</span>
         {/* Hidden copies of every line share one grid cell, so the tallest one reserves the height. */}
@@ -34,8 +34,8 @@ const session: { cmd: string; out: string[] }[] = [
       <p class="mt-5 max-w-[56ch] text-lg text-muted">{site.intro}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn-primary" href="/work/">View my work</a>
+        <a class="btn gap-2" href={social('email').url}><Icon name="email" class="size-4 text-purple-text" />Get in touch</a>
         <a class="btn" href="/writing/">Read articles</a>
-        <a class="btn gap-2" href={social('email').url}><Icon name="email" class="size-4 text-purple-text" />{site.email}</a>
       </div>
     </div>
 

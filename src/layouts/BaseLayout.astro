@@ -36,6 +36,8 @@ const image = new URL(`/og/${og}.png`, Astro.site).href;
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {[poppinsRegular, poppinsSemibold].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}

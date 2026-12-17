@@ -4,18 +4,18 @@ import { site, social } from '@/data/site';
 
 <footer class="mt-12 border-t border-line bg-surface">
   <div class="wrap py-14">
-    <h2 class="text-2xl md:text-3xl">Let's get to know each other <span aria-hidden="true">🌟</span></h2>
+    <h2 class="text-2xl md:text-3xl">Let's work together</h2>
     <p class="mt-3 max-w-[60ch] text-muted">
-      Have a project, a question about DevOps or AWS, or an interview to prepare for? Write to me.
+      Have a platform to build, infrastructure to automate, or an event looking for a speaker? I would like to hear about it.
     </p>
     <div class="mt-6 flex flex-wrap gap-3">
-      <a class="btn btn-primary" href={social('email').url}>Email me</a>
+      <a class="btn btn-primary" href={social('email').url}>Get in touch</a>
       <a class="btn" href={social('linkedin').url}>Connect on LinkedIn</a>
     </div>
     <div class="mt-12 flex flex-wrap justify-between gap-x-8 gap-y-3 text-sm text-muted">
       <p>© {new Date().getFullYear()} {site.name} ({site.handle})</p>
       <p>
-        Show some <span role="img" aria-label="love">❤️</span> by <a class="link" href={`${social('github').url}?tab=repositories`}>starring my repos on GitHub</a>
+        <a class="link" href={`${social('github').url}?tab=repositories`}>Open-source work on GitHub</a>
       </p>
       <p><a class="link" href="/rss.xml">RSS feed</a></p>
     </div>

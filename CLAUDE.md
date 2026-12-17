@@ -17,7 +17,7 @@ A first-time visitor (recruiter, client, collaborator, conference organizer, rea
 4. Curate resources (tools, reading lists, DevOps/AWS cheat sheets, interview prep).
 5. Make contact and collaboration (email, LinkedIn) effortless.
 
-**Tone:** friendly but professional. Warm greeting ("Hola, I am Anand 👋"), plain language, specifics over adjectives. Emoji are allowed sparingly as section accents (hero, list bullets), never in body paragraphs of articles.
+**Tone:** professional and direct, still warm. Plain language, specifics over adjectives. No emoji in the hero, quick facts, footer or article body (Dec 2026: Anand asked for a more professional site).
 
 ---
 
@@ -27,8 +27,8 @@ A first-time visitor (recruiter, client, collaborator, conference organizer, rea
 
 | Field | Value |
 |---|---|
-| Name | Anand (handle `itanand`) |
-| Hero tagline lines | "Hi 👋, I am Anand." / "A Developer & a DevSecOps Learner" |
+| Name | Anand Mohan (handle `itanand`; `site.name` is "Anand") |
+| Hero tagline lines | "I'm Anand Mohan." / "I build cloud platforms." / "I automate infrastructure." / "I ship software reliably." |
 | Title | Sr. DevOps Engineer |
 | Current role | DevOps Engineer at **8848 Digital LLP** (Aug 2023 – Present) |
 | Freelance | Was a **Top Rated** freelancer on Upwork (Mar 2020 – early 2021, exact month unconfirmed). No longer freelancing there: no "hire me on Upwork" CTAs. |
@@ -36,7 +36,7 @@ A first-time visitor (recruiter, client, collaborator, conference organizer, rea
 | Currently learning | Securing DevOps processes (DevSecOps) and Golang |
 | Ask me about | DevOps, AWS services, freelancing, open source, technical interview help |
 | Open to | Collaboration (via LinkedIn) |
-| Fun fact | "Life is already fun." |
+| Experience | 5+ years |
 | Photo | `public/images/anand.jpg` (TODO) |
 | Resume/CV | `public/Anand-CV.pdf` (TODO) |
 
@@ -88,6 +88,7 @@ Also: **Founder & Instructor, Unusual Engineer** (YouTube channel), and four tec
 |---|---|
 | `/` | GitHub-profile-style landing page (see Section 7) |
 | `/about` | Full bio, expertise, experience timeline, photo, CV download |
+| `/frappe-erpnext` | Frappe and ERPNext setup, hosting and DevOps: what Anand can help with, deployment layouts, tools, contact. Main landing page for ERPNext/Frappe searches |
 | `/work` | Projects and case studies, filter by tag (AWS, DevOps, Open Source, Freelance) |
 | `/work/[slug]` | Case study: problem → approach → outcome → role/stack → links |
 | `/writing` | Article index (search + tag filter), includes external Medium posts |
@@ -177,22 +178,22 @@ The home page should feel like a standout GitHub profile README rendered as a re
 
 **Home page sections, in order**
 1. **Hero**
-   - Small greeting line: "Hola, I am Anand 👋"
+   - Eyebrow line: "Senior DevOps & Platform Engineer" (uppercase mono).
    - Terminal-style code snippet decoration (e.g. a `<h1> Hello world! </h1>` code block with syntax highlighting) as a nod to the original README.
-   - **Typing animation** (CSS/JS, no external SVG service) cycling: "Hi 👋, I am Anand." → "A Developer & a DevSecOps Learner". Respect `prefers-reduced-motion` (show static text).
-   - CTAs: "View my work", "Read articles", and the email address (hey.itanand@gmail.com).
+   - **Typing animation** (CSS/JS, no external SVG service) cycling through `site.taglines`. Respect `prefers-reduced-motion` (show static text).
+   - CTAs: "View my work", "Get in touch" (mailto, short label rather than the full address), "Read articles".
    - Backdrop: faded dot grid and two slowly drifting coral/purple blurred blobs (static under reduced motion).
    - The terminal plays a short shell session once (under 5 seconds); every line keeps its space, so there is no layout shift.
    - Stats strip under the hero (`stats` in `site.ts`).
 2. **Social badges row**: pill badges (shields-style, self-built) for LinkedIn, X, Medium, Instagram, Email, YouTube, GitHub.
-3. **About blurb + "Quick facts" card list** using the emoji bullets from the README: currently working at, 3x AWS Certified, learning DevSecOps and Golang, ask me about…, open to collaborate, fun fact.
+3. **About blurb + "Quick facts" card list** (no emoji; gradient accent bar): currently, certified, speaking, learning, ask me about, open to.
 4. **What I do**: 3–4 cards (DevOps and CI/CD, AWS and cloud, Open source, Freelance delivery).
 5. **Tech stack grid**: icon grid (use `simple-icons`/`devicon` SVGs inlined at build).
    **Certifications**: cards from `certifications` in `site.ts`, linking to LinkedIn.
 6. **Experience timeline**: vertical timeline, current role highlighted with a "Now" pill.
 7. **GitHub stats**: native components for contribution heatmap, top languages, pinned repos, star/commit totals, fed by build-time API data.
 8. **Featured work** (3 cards, gradient border), **Latest articles** (3), **Speaking / Unusual Engineer** (the featured talk as a highlighted card, then other talks).
-9. **CTA footer**: "Let's get to know each other 🌟" with email and LinkedIn; "Show some ❤️ by starring my repos" linking to GitHub.
+9. **CTA footer**: "Let's work together" with a "Get in touch" email button and LinkedIn; a link to open-source work on GitHub.
 
 **Visual system**
 - **Theme:** dark-first (near-black background around `#0d1117`/`#151515`, GitHub-like surfaces), with a light theme via `prefers-color-scheme` and a manual toggle.
@@ -221,7 +222,7 @@ The home page should feel like a standout GitHub profile README rendered as a re
 
 - **Accessibility (WCAG 2.2 AA):** contrast ≥ 4.5:1, visible focus, keyboard navigation, skip link, meaningful link text; emoji are decorative (`aria-hidden`) or paired with text.
 - **Performance:** Lighthouse ≥ 95 across all four categories; LCP < 2.5s; CLS < 0.1; self-hosted fonts with `font-display: swap`.
-- **SEO:** unique title/description per page, Open Graph/Twitter cards (generated OG images), JSON-LD (`Person` on home/about, `Article` on posts), sitemap, robots.txt, canonical URLs, RSS.
+- **SEO:** target searches for "Anand Mohan", "itanand", Frappe/ERPNext DevOps and ERPNext setup. Use the full name "Anand Mohan" (`site.name`) in titles and JSON-LD; keep wording natural, never keyword-stuffed or superlative ("best"). Home has JSON-LD `WebSite` + `Person` (with `knowsAbout` from `expertise` in `site.ts`); `/frappe-erpnext` adds a `Service`. `site.googleSiteVerification` holds the Search Console HTML-tag code. Also: unique title/description per page, Open Graph/Twitter cards (generated OG images), JSON-LD (`Person` on home/about, `Article` on posts), sitemap, robots.txt, canonical URLs, RSS.
 - **Privacy:** privacy-friendly analytics (Plausible/Umami) or none. No visitor-counter images.
 
 ---

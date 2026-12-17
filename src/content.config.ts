@@ -49,6 +49,8 @@ const talks = defineCollection({
     title: z.string(),
     event: z.string(),
     date: z.coerce.date(),
+    /** How much of `date` is known. With 'year', write the date as YYYY-01-01. */
+    datePrecision: z.enum(['day', 'month', 'year']).default('day'),
     location: z.string(),
     type: z.enum(['talk', 'workshop', 'panel', 'podcast', 'video']),
     abstract: z.string(),

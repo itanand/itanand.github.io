@@ -5,16 +5,16 @@ import Tag from './Tag.astro';
 interface Props {
   talk: CollectionEntry<'talks'>;
 }
-const { title, event, date, location, type, abstract, slides, video } = Astro.props.talk.data;
-const day = date.toLocaleDateString('en-GB', { day: '2-digit', timeZone: 'UTC' });
-const month = date.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+const { title, event, date, datePrecision, location, type, abstract, slides, video } = Astro.props.talk.data;
+const day = datePrecision === 'day' ? date.toLocaleDateString('en-GB', { day: '2-digit', timeZone: 'UTC' }) : '';
+const month = datePrecision === 'year' ? '' : date.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
 const year = date.getUTCFullYear();
 ---
 
 <article class="card card-featured grid gap-6 p-6 sm:grid-cols-[auto_1fr] md:p-8">
   <p class="flex size-24 flex-col items-center justify-center rounded-xl bg-coral font-mono leading-none font-semibold text-on-coral">
-    <span class="text-3xl">{day}</span>
-    <span class="mt-1 text-sm uppercase">{month} {year}</span>
+    {day ? <span class="text-3xl">{day}</span> : null}
+    <span class:list={['uppercase', day ? 'mt-1 text-sm' : 'text-xl']}>{month} {year}</span>
   </p>
   <div class="min-w-0">
     <div class="flex flex-wrap items-center gap-2">

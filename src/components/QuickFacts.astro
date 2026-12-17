@@ -4,9 +4,9 @@ import { quickFacts } from '@/data/site';
 
 <ul class="grid gap-3 sm:grid-cols-2">
   {
-    quickFacts.map(({ emoji, label, value }) => (
+    quickFacts.map(({ label, value }) => (
       <li class="card flex gap-4 p-4">
-        <span class="text-xl" aria-hidden="true">{emoji}</span>
+        <span class="w-1 shrink-0 rounded-full bg-linear-to-b from-coral to-purple" aria-hidden="true"></span>
         <div>
           <p class="text-sm text-muted">{label}</p>
           <p class="text-base leading-snug">{value}</p>

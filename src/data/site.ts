@@ -1,7 +1,7 @@
 /** Single source of truth for personal details, navigation and page metadata. */
 
 export interface Social {
-  id: 'linkedin' | 'x' | 'medium' | 'instagram' | 'email' | 'youtube' | 'github';
+  id: 'linkedin' | 'x' | 'medium' | 'instagram' | 'email' | 'topmate' | 'github';
   label: string;
   handle: string;
   url: string;
@@ -71,10 +71,10 @@ export const socials: Social[] = [
   { id: 'linkedin', label: 'LinkedIn', handle: 'itanand', url: 'https://www.linkedin.com/in/itanand/' },
   { id: 'x', label: 'X', handle: '@itanand_', url: 'https://x.com/itanand_' },
   { id: 'medium', label: 'Medium', handle: '@itanand', url: 'https://medium.com/@itanand' },
-  { id: 'instagram', label: 'Instagram', handle: '@data.integer', url: 'https://instagram.com/data.integer' },
+  { id: 'instagram', label: 'Instagram', handle: '@data.integer', url: 'https://instagram.com/itanand.data' },
   { id: 'email', label: 'Email', handle: 'Say hello', url: `mailto:${site.email}` },
   // TODO: confirm. The documented URL (/channel/unusualengineer) returns 404; this handle resolves.
-  { id: 'youtube', label: 'YouTube', handle: 'Unusual Engineer', url: 'https://www.youtube.com/@unusualengineer' },
+  { id: 'Topmate', label: 'Topmate', handle: 'Itanand', url: 'https://topmate.io/itanand' },
   { id: 'github', label: 'GitHub', handle: 'itanand', url: 'https://github.com/itanand' },
 ];
 
@@ -85,10 +85,10 @@ export function social(id: Social['id']): Social {
 }
 
 export const quickFacts = [
-  { label: 'Currently', value: 'DevOps Engineer at 8848 Digital LLP' },
+  { label: 'Currently', value: 'Sr. DevOps Engineer @ 8848 Digital LLP' },
   { label: 'Certified', value: '3x AWS Certified' },
   { label: 'Speaking', value: 'DevFest, GDG Cloud, Docker community and T-Hub events' },
-  { label: 'Learning', value: 'DevSecOps and Golang' },
+  { label: 'Learning', value: 'MLOps' },
   { label: 'Ask me about', value: 'Platform engineering, DevOps, AWS, Frappe/ERPNext infrastructure, open source, technical interviews' },
   { label: 'Open to', value: 'Collaboration, best started on LinkedIn' },
 ];

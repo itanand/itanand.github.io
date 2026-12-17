@@ -48,12 +48,15 @@ Seasoned Sr. DevOps Engineer with expertise in open-source technologies, softwar
 | Role | Organization | Period |
 |---|---|---|
 | DevOps Engineer | 8848 Digital LLP | Aug 2023 – Present |
-| Sr. DevOps Engineer | CloudPlinth Technologies Pvt Ltd | May 2023 – Aug 2023 |
-| Software Developer, Infra / DevOps | HeaTRec Solutions Pvt Ltd | May 2022 – May 2023 |
+| Open Source Advocate | Collegepur | Jan 2024 – Present |
+| DevOps Engineer & Developer Advocate | CloudPlinth Technologies Pvt Ltd | May 2023 – Aug 2023 |
+| Software Engineer, Infra / DevOps | HeaTRec Solutions Pvt Ltd | May 2022 – Aug 2023 |
 | Freelancer (Top Rated) | Upwork | Mar 2020 – Present |
-| Analytics Associate | Accenture | Oct 2021 – Apr 2022 |
+| Analytics Associate | Accenture | Nov 2021 – Apr 2022 |
 | Founder & CEO | Webshilla (webshilla.com) | Mar 2019 – Oct 2021 |
 | Development Intern | CCTech | Apr 2021 – Jul 2021 |
+
+Updated Dec 2026 from Anand's LinkedIn profile (https://www.linkedin.com/in/itanand/), which wins over the old README where they differ. Also from LinkedIn: 3x AWS Certified; based in Motihari, Bihar; B.Tech (Hons) Computer Science, Rajasthan Technical University (2016–2020); spoke at DevFest Motihari 2026; projects Launchpad (internal, 8848 Digital), DevOps Interview Prep and Pintrust.
 
 Also: **Founder & Instructor, Unusual Engineer** (YouTube channel), and four tech internships (CCTech, Varada, Zenrays, WERP India).
 
@@ -73,10 +76,8 @@ Also: **Founder & Instructor, Unusual Engineer** (YouTube channel), and four tec
 | GitHub | https://github.com/itanand |
 
 **Data cleanup to confirm with Anand (do not silently pick)**
-- Old README says "Software Engineer" at HeaTRec in one place and "Software Developer, Infra / DevOps" in the table. Use the table version unless told otherwise.
 - Twitter handle appears as both `@iamanand`/`itanand` and `itanand_`. Use `itanand_` (the working link) until confirmed.
 - The old email badge links to `ehey.itanand@gmail.com` (typo). Use `hey.itanand@gmail.com`.
-- "Languages and Tools" list is empty in the README. TODO: Anand to provide his stack (e.g. AWS, Docker, Kubernetes, Terraform, CI/CD, Linux, Go); do not guess.
 - Several experience-table links are malformed (`href="[https://…]"`). Rebuild them as clean URLs.
 
 ---
@@ -273,7 +274,7 @@ Run `npm run check` and `npm run build` before declaring any task complete.
 
 ## 13. Content Checklist for Anand
 
-- [ ] Tech stack / tools list (the README's "Languages and Tools" is empty)
+- [x] Tech stack / tools list (taken from LinkedIn)
 - [ ] Confirm the data-cleanup items in Section 2
 - [ ] 3–6 featured projects with outcomes and links (work, open source, freelance)
 - [ ] Medium articles to import or link, plus any new ones

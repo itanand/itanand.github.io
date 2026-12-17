@@ -18,14 +18,15 @@ export const resourceCategories = ['DevOps', 'AWS', 'Security', 'Interview prep'
 export const site = {
   name: 'Anand',
   handle: 'itanand',
-  title: 'Sr. DevOps Engineer',
+  title: 'Sr. DevOps Engineer & Platform Engineer',
   greeting: 'Hola, I am Anand',
-  taglines: ['Hi 👋, I am Anand.', 'A Developer & a DevSecOps Learner'],
+  taglines: ['Hi 👋, I am Anand.', 'A Platform Engineer & a DevSecOps Learner'],
   intro:
-    'I am a Sr. DevOps Engineer working with AWS, cloud services and open source. By day I am at 8848 Digital LLP, and I am a Top Rated freelancer on Upwork.',
+    'I am a Sr. DevOps Engineer and platform engineer. I build reliable infrastructure, automate operations and make tools that make software delivery easier for engineering teams. By day I am at 8848 Digital LLP.',
   bio: [
-    'I am a Sr. DevOps Engineer with experience in open-source technologies, software development, cloud services and freelancing.',
-    'I enjoy building robust platforms, exploring the open-source community and cloud services, and sharing what I learn with others. I am still learning and applying DevOps practices, and now the security within them, to keep growing.',
+    'I am a DevOps and Platform Engineering professional with 4+ years of experience across DevOps, cloud infrastructure, software development and ERP platforms. I work where infrastructure, automation, development and operations meet.',
+    'At 8848 Digital LLP I independently designed and built Launchpad, an internal platform for infrastructure provisioning, application deployment, cloud operations, monitoring, security workflows and AI-assisted incident investigation. I enjoy turning repetitive engineering work into reusable tools and platforms.',
+    'Beyond engineering, I share what I learn through technical writing, blogging and public speaking, including a session at DevFest Motihari 2026. I am 3x AWS Certified and keep learning where Platform Engineering, cloud, DevSecOps and AI meet.',
   ],
   email: 'hey.itanand@gmail.com',
   employer: { name: '8848 Digital LLP', url: 'https://8848digital.com/' },
@@ -54,28 +55,48 @@ export function social(id: Social['id']): Social {
 
 export const quickFacts = [
   { emoji: '🌱', label: 'Currently working at', value: '8848 Digital LLP, as a DevOps Engineer' },
-  { emoji: '🥇', label: 'Freelancing', value: 'Top Rated on Upwork' },
+  { emoji: '☁️', label: 'Certified', value: '3x AWS Certified' },
   { emoji: '📚', label: 'Currently learning', value: 'Securing DevOps processes (DevSecOps) and Golang' },
-  { emoji: '💬', label: 'Ask me about', value: 'DevOps, AWS services, freelancing, open source, technical interviews' },
+  { emoji: '💬', label: 'Ask me about', value: 'Platform engineering, DevOps, AWS, Frappe/ERPNext infrastructure, freelancing, open source, technical interviews' },
   { emoji: '🤝', label: 'Open to', value: 'Collaboration, best started on LinkedIn' },
   { emoji: '⚡', label: 'Fun fact', value: 'Life is already fun.' },
 ];
 
 export const services = [
-  { title: 'DevOps and CI/CD', text: 'I work on the path from commit to production, and I am learning how to secure each step of it.' },
-  { title: 'AWS and cloud', text: 'I work with AWS and other cloud services to build robust platforms.' },
-  { title: 'Open source', text: 'I explore what the open-source community is building and share my own code and notes in public.' },
-  { title: 'Freelance delivery', text: 'I have taken on client work through Upwork since 2020, where I am a Top Rated freelancer.' },
+  { title: 'Platform engineering', text: 'I build internal tools and self-service capabilities that make infrastructure and application management simpler.' },
+  { title: 'Cloud and infrastructure', text: 'I design and run cloud infrastructure across AWS, Azure and other hosting environments.' },
+  { title: 'DevOps and automation', text: 'I build CI/CD pipelines, infrastructure automation and deployment workflows with Docker, Kubernetes, Ansible, Terraform and Jenkins.' },
+  { title: 'Frappe / ERPNext infrastructure', text: 'I handle ERP deployments, upgrades, backups, performance, database reliability and production operations.' },
 ];
 
-/** TODO: Anand to provide. Example entry: { name: 'Docker', icon: 'docker' } */
-export const stack: StackItem[] = [];
+/** From Anand's LinkedIn profile. AWS and Azure have no simple-icons entry, so they show a monogram. */
+export const stack: StackItem[] = [
+  { name: 'AWS' },
+  { name: 'Azure' },
+  { name: 'Google Cloud', icon: 'googlecloud' },
+  { name: 'Docker', icon: 'docker' },
+  { name: 'Kubernetes', icon: 'kubernetes' },
+  { name: 'Terraform', icon: 'terraform' },
+  { name: 'Ansible', icon: 'ansible' },
+  { name: 'Jenkins', icon: 'jenkins' },
+  { name: 'Portainer', icon: 'portainer' },
+  { name: 'Python', icon: 'python' },
+  { name: 'FastAPI', icon: 'fastapi' },
+  { name: 'JavaScript', icon: 'javascript' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'React', icon: 'react' },
+  { name: 'Next.js', icon: 'nextdotjs' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'MariaDB', icon: 'mariadb' },
+  { name: 'Redis', icon: 'redis' },
+  { name: 'Frappe / ERPNext', icon: 'frappe' },
+];
 
 export const internships = ['CCTech', 'Varada', 'Zenrays', 'WERP India'];
 
 /** Title and description for every fixed page. Also used to generate the social preview images. */
 export const pages = {
-  home: { path: '/', title: 'Anand (itanand), Sr. DevOps Engineer', description: 'Sr. DevOps Engineer working with AWS, cloud services and open source. Top Rated freelancer on Upwork. See my work, articles and contact details.' },
+  home: { path: '/', title: 'Anand (itanand), Sr. DevOps Engineer', description: 'Sr. DevOps and platform engineer working with AWS, Kubernetes, Terraform and Frappe/ERPNext infrastructure. 3x AWS Certified. See my work, talks and articles.' },
   about: { path: '/about/', title: 'About', description: 'Who Anand is: Sr. DevOps Engineer, Top Rated Upwork freelancer and founder of Unusual Engineer. Bio, expertise and experience timeline.' },
   work: { path: '/work/', title: 'Work', description: 'Projects and open-source contributions by Anand, with the problem, approach and outcome of each one.' },
   writing: { path: '/writing/', title: 'Writing', description: 'Articles by Anand on DevOps, AI, security and Forward Deployed Engineering.' },

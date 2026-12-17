@@ -2,3 +2,10 @@ role: DevOps Engineer
 org: 8848 Digital LLP
 orgUrl: https://8848digital.com/
 start: "2023-08"
+summary: DevOps, cloud infrastructure, platform automation and Frappe/ERPNext infrastructure (remote).
+highlights:
+  - Independently designed and built Launchpad, an internal platform for infrastructure provisioning, application deployment, cloud operations and security automation.
+  - Designed and maintain cloud infrastructure for Frappe and ERPNext development and production environments, including two-tier and three-tier architectures.
+  - Built developer infrastructure with AWS, Docker, Portainer, Jenkins and Frappe Cloud.
+  - Set up CI/CD for Frappe applications and containerised React and Next.js deployments.
+  - Run MariaDB, Redis and Frappe services, and work on security, backups, disaster recovery, monitoring and performance.

@@ -1,5 +1,7 @@
 ---
 import Card from '@/components/Card.astro';
+import Certifications from '@/components/Certifications.astro';
+import FeaturedTalk from '@/components/FeaturedTalk.astro';
 import GithubStats from '@/components/GithubStats.astro';
 import SocialBadges from '@/components/hero/SocialBadges.astro';
 import TypingHero from '@/components/hero/TypingHero.astro';
@@ -16,7 +18,9 @@ import { person } from '@/lib/schema';
 
 const featured = (await getWork()).filter(({ data }) => data.featured).slice(0, 3);
 const latest = (await getWriting()).slice(0, 3);
-const talks = (await getTalks()).slice(0, 2);
+const allTalks = await getTalks();
+const spotlight = allTalks.find(({ data }) => data.featured);
+const otherTalks = allTalks.filter((talk) => talk !== spotlight).slice(0, 2);
 ---
 
 <BaseLayout title={pages.home.title} description={pages.home.description} jsonLd={{ '@context': 'https://schema.org', ...person(Astro.site) }}>
@@ -37,12 +41,13 @@ const talks = (await getTalks()).slice(0, 2);
   </Section>
 
   <Section title="Tech stack" id="stack"><TechGrid /></Section>
+  <Section title="Certifications" id="certifications"><Certifications /></Section>
   <Section title="Experience" id="experience"><Timeline /></Section>
   <Section title="On GitHub" id="github"><GithubStats /></Section>
 
   <Section title="Featured work" id="work" more={{ href: '/work/', label: 'All work' }}>
     <div class="grid gap-4 md:grid-cols-2">
-      {featured.map(({ id, data }) => <Card title={data.title} href={`/work/${id}/`} text={data.summary} tags={data.tags} />)}
+      {featured.map(({ id, data }) => <Card title={data.title} href={`/work/${id}/`} text={data.summary} tags={data.tags} featured />)}
     </div>
   </Section>
 
@@ -50,7 +55,8 @@ const talks = (await getTalks()).slice(0, 2);
     <div class="grid gap-4 md:grid-cols-3">{latest.map((post) => <PostCard post={post} />)}</div>
   </Section>
 
-  <Section title="Talks and Unusual Engineer" id="talks" more={{ href: '/talks/', label: 'All talks' }}>
-    <TalkList talks={talks} />
+  <Section title="Speaking and Unusual Engineer" id="talks" more={{ href: '/talks/', label: 'All talks' }}>
+    {spotlight && <div class="mb-4"><FeaturedTalk talk={spotlight} /></div>}
+    <TalkList talks={otherTalks} placeholder={!spotlight} />
   </Section>
 </BaseLayout>

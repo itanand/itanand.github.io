@@ -6,9 +6,8 @@ import { pages, site, social } from '@/data/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 const options = [
-  { title: 'Hire me', text: 'I take on freelance projects through Upwork, where I am Top Rated.', url: social('upwork').url, action: 'Hire me on Upwork' },
+  { title: 'Email me', text: 'The quickest way to reach me: a project, a question about DevOps, AWS or platform engineering, or help preparing for a technical interview.', url: social('email').url, action: site.email },
   { title: 'Collaborate', text: 'Have an open-source idea or something we could build together? LinkedIn is the best place to start.', url: social('linkedin').url, action: 'Message me on LinkedIn' },
-  { title: 'Ask a question', text: 'DevOps, AWS, freelancing, open source or help with a technical interview.', url: social('email').url, action: site.email },
 ];
 ---
 

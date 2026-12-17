@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import poppinsRegular from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
 import poppinsSemibold from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
+import CommandPalette from '@/components/CommandPalette.astro';
 import Footer from '@/components/Footer.astro';
 import Nav from '@/components/Nav.astro';
 import { site, social } from '@/data/site';
@@ -31,6 +32,7 @@ const image = new URL(`/og/${og}.png`, Astro.site).href;
     <script is:inline>
       const saved = localStorage.getItem('theme');
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-on');
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -59,5 +61,9 @@ const image = new URL(`/og/${og}.png`, Astro.site).href;
     <Nav />
     <main id="main" class="flex-1"><slot /></main>
     <Footer />
+    <CommandPalette />
+    <script>
+      import '@/scripts/effects';
+    </script>
   </body>
 </html>

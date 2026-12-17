@@ -15,7 +15,7 @@ A first-time visitor (recruiter, client, collaborator, conference organizer, rea
 2. Host articles (Markdown/MDX), and link out to Medium posts.
 3. List talks, workshops, and appearances with slides/video.
 4. Curate resources (tools, reading lists, DevOps/AWS cheat sheets, interview prep).
-5. Make contact and collaboration (LinkedIn, Upwork, email) effortless.
+5. Make contact and collaboration (email, LinkedIn) effortless.
 
 **Tone:** friendly but professional. Warm greeting ("Hola, I am Anand 👋"), plain language, specifics over adjectives. Emoji are allowed sparingly as section accents (hero, list bullets), never in body paragraphs of articles.
 
@@ -31,7 +31,7 @@ A first-time visitor (recruiter, client, collaborator, conference organizer, rea
 | Hero tagline lines | "Hi 👋, I am Anand." / "A Developer & a DevSecOps Learner" |
 | Title | Sr. DevOps Engineer |
 | Current role | DevOps Engineer at **8848 Digital LLP** (Aug 2023 – Present) |
-| Freelance | **Top Rated** freelancer on Upwork (Mar 2020 – Present) |
+| Freelance | Was a **Top Rated** freelancer on Upwork (Mar 2020 – early 2021, exact month unconfirmed). No longer freelancing there: no "hire me on Upwork" CTAs. |
 | Focus areas | DevOps, AWS and cloud services, open-source technologies, software development, freelancing |
 | Currently learning | Securing DevOps processes (DevSecOps) and Golang |
 | Ask me about | DevOps, AWS services, freelancing, open source, technical interview help |
@@ -51,7 +51,7 @@ Seasoned Sr. DevOps Engineer with expertise in open-source technologies, softwar
 | Open Source Advocate | Collegepur | Jan 2024 – Present |
 | DevOps Engineer & Developer Advocate | CloudPlinth Technologies Pvt Ltd | May 2023 – Aug 2023 |
 | Software Engineer, Infra / DevOps | HeaTRec Solutions Pvt Ltd | May 2022 – Aug 2023 |
-| Freelancer (Top Rated) | Upwork | Mar 2020 – Present |
+| Freelancer (Top Rated) | Upwork | Mar 2020 – 2021 |
 | Analytics Associate | Accenture | Nov 2021 – Apr 2022 |
 | Founder & CEO | Webshilla (webshilla.com) | Mar 2019 – Oct 2021 |
 | Development Intern | CCTech | Apr 2021 – Jul 2021 |
@@ -94,7 +94,7 @@ Also: **Founder & Instructor, Unusual Engineer** (YouTube channel), and four tec
 | `/writing/[slug]` | Article page with reading time, TOC, related posts |
 | `/talks` | Talks, workshops, YouTube/Unusual Engineer sessions, slides/video |
 | `/resources` | Curated resources by category (DevOps, AWS, Security, Interview prep, Freelancing) |
-| `/contact` | Email, social links, "hire me on Upwork" CTA |
+| `/contact` | Email (primary CTA), LinkedIn, social links |
 | `/rss.xml` | RSS feed for articles |
 | `/404` | Friendly not-found page |
 
@@ -180,14 +180,18 @@ The home page should feel like a standout GitHub profile README rendered as a re
    - Small greeting line: "Hola, I am Anand 👋"
    - Terminal-style code snippet decoration (e.g. a `<h1> Hello world! </h1>` code block with syntax highlighting) as a nod to the original README.
    - **Typing animation** (CSS/JS, no external SVG service) cycling: "Hi 👋, I am Anand." → "A Developer & a DevSecOps Learner". Respect `prefers-reduced-motion` (show static text).
-   - CTAs: "View my work", "Read articles", "Hire me on Upwork".
-2. **Social badges row**: pill badges (shields-style, self-built) for LinkedIn, X, Medium, Instagram, Email, Upwork, YouTube, GitHub.
-3. **About blurb + "Quick facts" card list** using the emoji bullets from the README: currently working at, Top Rated Upwork, learning DevSecOps and Golang, ask me about…, open to collaborate, fun fact.
+   - CTAs: "View my work", "Read articles", and the email address (hey.itanand@gmail.com).
+   - Backdrop: faded dot grid and two slowly drifting coral/purple blurred blobs (static under reduced motion).
+   - The terminal plays a short shell session once (under 5 seconds); every line keeps its space, so there is no layout shift.
+   - Stats strip under the hero (`stats` in `site.ts`).
+2. **Social badges row**: pill badges (shields-style, self-built) for LinkedIn, X, Medium, Instagram, Email, YouTube, GitHub.
+3. **About blurb + "Quick facts" card list** using the emoji bullets from the README: currently working at, 3x AWS Certified, learning DevSecOps and Golang, ask me about…, open to collaborate, fun fact.
 4. **What I do**: 3–4 cards (DevOps and CI/CD, AWS and cloud, Open source, Freelance delivery).
-5. **Tech stack grid**: icon grid (use `simple-icons`/`devicon` SVGs inlined at build). TODO list from Anand.
+5. **Tech stack grid**: icon grid (use `simple-icons`/`devicon` SVGs inlined at build).
+   **Certifications**: cards from `certifications` in `site.ts`, linking to LinkedIn.
 6. **Experience timeline**: vertical timeline, current role highlighted with a "Now" pill.
 7. **GitHub stats**: native components for contribution heatmap, top languages, pinned repos, star/commit totals, fed by build-time API data.
-8. **Featured work** (3 cards), **Latest articles** (3), **Talks / Unusual Engineer** teaser.
+8. **Featured work** (3 cards, gradient border), **Latest articles** (3), **Speaking / Unusual Engineer** (the featured talk as a highlighted card, then other talks).
 9. **CTA footer**: "Let's get to know each other 🌟" with email and LinkedIn; "Show some ❤️ by starring my repos" linking to GitHub.
 
 **Visual system**
@@ -196,7 +200,8 @@ The home page should feel like a standout GitHub profile README rendered as a re
 - **Typography:** Poppins (600 for headings, as in the current hero) or a close alternative for display; clean sans for body; monospace (JetBrains Mono or Fira Code) for code/terminal accents. Body 17–18px, line-height ~1.7, max ~70ch.
 - **Components:** rounded cards with 1px borders and subtle glow on hover, pill badges, gradient accent underline for section titles, terminal-window chrome (three dots) for code snippets.
 - **Layout:** mobile-first from 360px; content max-width ~1100px.
-- **Motion:** subtle (fade/slide-in, hover lift). Always respect `prefers-reduced-motion`.
+- **Motion:** subtle (sections fade/slide in on scroll via `data-reveal` on `Section`, hover lift, pointer-following spotlight on link cards). Always respect `prefers-reduced-motion`.
+- **Command palette:** Ctrl+K / Cmd+K or the nav "Jump to" button opens quick navigation to pages, work, articles, profiles and actions (`CommandPalette.astro`, `src/scripts/palette.ts`).
 - **Avoid:** autoplay media, heavy canvas/particle backgrounds, third-party tracking widgets, template-looking stock imagery.
 
 ---
@@ -206,7 +211,7 @@ The home page should feel like a standout GitHub profile README rendered as a re
 - TypeScript strict; no `any` without a justifying comment.
 - Small, typed, reusable components; semantic HTML.
 - Astro `<Image />` for images, always with `alt`.
-- Minimal client JS (islands only for typing animation, theme toggle, search).
+- Minimal client JS (islands only for typing animation, theme toggle, search, command palette, scroll reveals and card spotlight).
 - No new dependency without asking.
 - Commit messages: imperative and concise.
 

@@ -1,0 +1,65 @@
+---
+import { nav, pages, site, socials } from '@/data/site';
+import { getWork, getWriting, writingUrl } from '@/lib/content';
+
+interface Item {
+  group: string;
+  label: string;
+  href?: string;
+  action?: 'theme' | 'copy-email';
+}
+
+const items: Item[] = [
+  { group: 'Page', label: 'Home', href: pages.home.path },
+  ...nav.map(({ title, path }) => ({ group: 'Page', label: title, href: path })),
+  ...(await getWork()).map(({ id, data }) => ({ group: 'Work', label: data.title, href: `/work/${id}/` })),
+  ...(await getWriting()).map((post) => ({ group: 'Article', label: post.data.title, href: writingUrl(post) })),
+  { group: 'Action', label: `Copy email address (${site.email})`, action: 'copy-email' },
+  { group: 'Action', label: 'Switch colour theme', action: 'theme' },
+  ...socials.map(({ label, url }) => ({ group: 'Profile', label, href: url })),
+];
+---
+
+<dialog id="palette" aria-label="Quick navigation" data-email={site.email} class="mx-auto mt-[12vh] w-[min(38rem,calc(100%-2rem))] overflow-hidden rounded-xl border border-line bg-bg p-0 text-ink shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+  <div class="flex items-center gap-3 border-b border-line px-4">
+    <svg class="size-5 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <input
+      id="palette-input"
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      aria-autocomplete="list"
+      aria-label="Search pages, work, articles and actions"
+      placeholder="Jump to a page, project, article…"
+      autocomplete="off"
+      spellcheck="false"
+      class="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
+    />
+    <kbd class="hidden rounded border border-line px-1.5 font-mono text-xs text-muted sm:inline">Esc</kbd>
+  </div>
+  <ul id="palette-list" role="listbox" aria-label="Results" class="max-h-[min(60vh,26rem)] overflow-y-auto p-2">
+    {
+      items.map(({ group, label, href, action }, index) => (
+        <li
+          id={`palette-option-${index}`}
+          role="option"
+          aria-selected="false"
+          data-href={href}
+          data-action={action}
+          data-search={`${label} ${group}`.toLowerCase()}
+          class="flex cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2.5 aria-selected:bg-surface aria-selected:text-coral-text"
+        >
+          <span class="min-w-0 truncate">{label}</span>
+          <span class="shrink-0 font-mono text-xs text-muted">{group}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p id="palette-empty" hidden class="px-5 pb-5 text-muted">No matches.</p>
+  <p id="palette-status" class="sr-only" role="status"></p>
+</dialog>
+
+<script>
+  import '@/scripts/palette';
+</script>

@@ -1,50 +1,83 @@
 ---
-import { site, social } from '@/data/site';
+import { site, social, stats } from '@/data/site';
+import Icon from '../Icon.astro';
 
 const [firstLine] = site.taglines;
+
+/** A short, decorative shell session. Commands are typed in by the script below; outputs appear at once. */
+const session: { cmd: string; out: string[] }[] = [
+  { cmd: 'cat index.html', out: ['<h1> Hello world! </h1>'] },
+  { cmd: 'whoami', out: [site.handle] },
+  { cmd: 'cat role.txt', out: [`${site.title} @ ${site.employer.name}`] },
+  { cmd: 'kubectl get skills', out: ['NAME         STATUS', 'aws          Running', 'kubernetes   Running', 'terraform    Running', 'devsecops    Learning', 'golang       Learning'] },
+];
 ---
 
-<section class="wrap grid items-center gap-10 pt-14 pb-10 md:pt-24 md:pb-14 lg:grid-cols-[1.25fr_1fr]">
-  <div class="min-w-0">
-    <p class="font-mono text-base text-purple-text">{site.greeting} <span aria-hidden="true">👋</span></p>
-    <h1 class="mt-4 text-4xl text-coral-text sm:text-5xl">
-      <span class="sr-only">{site.taglines.join(' ')}</span>
-      {/* Hidden copies of every line share one grid cell, so the tallest one reserves the height. */}
-      <span class="grid *:col-start-1 *:row-start-1" aria-hidden="true">
-        {site.taglines.map((line) => <span class="invisible">{line}&nbsp;</span>)}
-        <span><span id="typed" data-lines={JSON.stringify(site.taglines)}>{firstLine}</span><span class="caret ml-1 inline-block h-[0.9em] w-[3px] translate-y-[0.1em] bg-purple"></span></span>
-      </span>
-    </h1>
-    <p class="mt-5 max-w-[56ch] text-lg text-muted">{site.intro}</p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-primary" href="/work/">View my work</a>
-      <a class="btn" href="/writing/">Read articles</a>
-      <a class="btn" href={social('upwork').url}>Hire me on Upwork</a>
-    </div>
+<div class="relative isolate overflow-hidden">
+  <div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="hero-blob hero-blob-coral"></div>
+    <div class="hero-blob hero-blob-purple"></div>
   </div>
 
-  <div class="min-w-0 overflow-hidden rounded-xl border border-line bg-surface">
-    <div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
-      <span class="size-3 rounded-full bg-coral"></span>
-      <span class="size-3 rounded-full bg-purple"></span>
-      <span class="size-3 rounded-full bg-muted"></span>
-      <span class="ml-2 font-mono text-xs text-muted">bash</span>
-      <button id="typing-toggle" type="button" hidden class="ml-auto min-h-6 cursor-pointer rounded px-2 font-mono text-xs text-muted hover:text-ink">Pause typing</button>
+  <section class="wrap grid items-center gap-10 pt-14 pb-10 md:pt-24 md:pb-12 lg:grid-cols-[1.25fr_1fr]">
+    <div class="min-w-0">
+      <p class="font-mono text-base text-purple-text">{site.greeting} <span aria-hidden="true">👋</span></p>
+      <h1 class="mt-4 text-4xl text-coral-text sm:text-5xl">
+        <span class="sr-only">{site.taglines.join(' ')}</span>
+        {/* Hidden copies of every line share one grid cell, so the tallest one reserves the height. */}
+        <span class="grid *:col-start-1 *:row-start-1" aria-hidden="true">
+          {site.taglines.map((line) => <span class="invisible">{line}&nbsp;</span>)}
+          <span><span id="typed" data-lines={JSON.stringify(site.taglines)}>{firstLine}</span><span class="caret ml-1 inline-block h-[0.9em] w-[3px] translate-y-[0.1em] bg-purple"></span></span>
+        </span>
+      </h1>
+      <p class="mt-5 max-w-[56ch] text-lg text-muted">{site.intro}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/work/">View my work</a>
+        <a class="btn" href="/writing/">Read articles</a>
+        <a class="btn gap-2" href={social('email').url}><Icon name="email" class="size-4 text-purple-text" />{site.email}</a>
+      </div>
     </div>
-    <pre class="p-5 font-mono text-sm leading-loose whitespace-pre-wrap"><code><span class="text-purple-text">$</span> cat index.html
-<span class="text-muted">&lt;</span><span class="text-coral-text">h1</span><span class="text-muted">&gt;</span> Hello world! <span class="text-muted">&lt;/</span><span class="text-coral-text">h1</span><span class="text-muted">&gt;</span>
-<span class="text-purple-text">$</span> whoami
-{site.handle}
-<span class="text-purple-text">$</span> cat role.txt
-{site.title}</code></pre>
+
+    <div class="terminal min-w-0 overflow-hidden rounded-xl border border-line bg-surface">
+      <div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
+        <span class="size-3 rounded-full bg-coral"></span>
+        <span class="size-3 rounded-full bg-purple"></span>
+        <span class="size-3 rounded-full bg-muted"></span>
+        <span class="ml-2 font-mono text-xs text-muted">bash — {site.handle}@cloud</span>
+        <button id="typing-toggle" type="button" hidden class="ml-auto min-h-6 cursor-pointer rounded px-2 font-mono text-xs text-muted hover:text-ink">Pause typing</button>
+      </div>
+      <pre class="p-5 font-mono text-[0.8rem] leading-relaxed whitespace-pre-wrap sm:text-sm"><code id="term">{
+        // Kept on one line: inside <pre>, any whitespace between the spans would show as blank lines.
+        session.map(({ cmd, out }) => (
+          <><span class="term-line block"><span class="text-purple-text">$</span> <span data-cmd={cmd}>{cmd}</span></span>{out.map((line, index) => <span class:list={['term-line block', cmd === 'cat index.html' ? 'text-coral-text' : index === 0 && out.length > 1 ? 'text-muted' : '']}>{line}</span>)}</>
+        ))
+      }<span class="term-line block"><span class="text-purple-text">$</span> <span class="caret inline-block h-[1em] w-[0.55em] translate-y-[0.15em] bg-coral"></span></span></code></pre>
+    </div>
+  </section>
+
+  <div class="wrap pb-8">
+    <dl class="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {
+        stats.map(({ value, label }) => (
+          <div class="stat flex flex-col rounded-xl border border-line bg-surface/80 px-4 py-4 backdrop-blur">
+            <dt class="text-sm text-muted">{label}</dt>
+            <dd class="order-first bg-linear-to-r from-coral-text to-purple-text bg-clip-text font-mono text-3xl font-semibold text-transparent">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
-</section>
+</div>
 
 <script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Headline: cycles through the tagline lines.
   const target = document.getElementById('typed');
   const toggle = document.getElementById('typing-toggle');
 
-  if (target && toggle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (target && toggle && !reduced) {
     // Array.from keeps emoji intact when slicing by character.
     const lines = (JSON.parse(target.dataset.lines ?? '[]') as string[]).map((line) => Array.from(line));
     let line = 0;
@@ -80,5 +113,33 @@ const [firstLine] = site.taglines;
       }
       toggle.textContent = paused ? 'Pause typing' : 'Resume typing';
     });
+  }
+
+  // Terminal: plays the session once, in under five seconds. Every line keeps its space, so nothing shifts.
+  const term = document.getElementById('term');
+  if (term && !reduced) {
+    const lines = Array.from(term.querySelectorAll<HTMLElement>('.term-line'));
+    lines.forEach((line) => (line.style.visibility = 'hidden'));
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    const play = async () => {
+      for (const line of lines) {
+        const cmd = line.querySelector<HTMLElement>('[data-cmd]');
+        if (cmd) {
+          const text = cmd.dataset.cmd ?? '';
+          cmd.textContent = '';
+          line.style.visibility = 'visible';
+          for (let i = 1; i <= text.length; i++) {
+            cmd.textContent = text.slice(0, i);
+            await wait(38);
+          }
+          await wait(180);
+        } else {
+          line.style.visibility = 'visible';
+          await wait(45);
+        }
+      }
+    };
+    void play();
   }
 </script>

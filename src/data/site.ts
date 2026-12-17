@@ -1,7 +1,7 @@
 /** Single source of truth for personal details, navigation and page metadata. */
 
 export interface Social {
-  id: 'linkedin' | 'x' | 'medium' | 'instagram' | 'email' | 'upwork' | 'youtube' | 'github';
+  id: 'linkedin' | 'x' | 'medium' | 'instagram' | 'email' | 'youtube' | 'github';
   label: string;
   handle: string;
   url: string;
@@ -41,7 +41,6 @@ export const socials: Social[] = [
   { id: 'medium', label: 'Medium', handle: '@itanand', url: 'https://medium.com/@itanand' },
   { id: 'instagram', label: 'Instagram', handle: '@data.integer', url: 'https://instagram.com/data.integer' },
   { id: 'email', label: 'Email', handle: site.email, url: `mailto:${site.email}` },
-  { id: 'upwork', label: 'Upwork', handle: 'Top Rated', url: 'https://www.upwork.com/freelancers/itanand/' },
   // TODO: confirm. The documented URL (/channel/unusualengineer) returns 404; this handle resolves.
   { id: 'youtube', label: 'YouTube', handle: 'Unusual Engineer', url: 'https://www.youtube.com/@unusualengineer' },
   { id: 'github', label: 'GitHub', handle: 'itanand', url: 'https://github.com/itanand' },
@@ -61,6 +60,31 @@ export const quickFacts = [
   { emoji: '🤝', label: 'Open to', value: 'Collaboration, best started on LinkedIn' },
   { emoji: '⚡', label: 'Fun fact', value: 'Life is already fun.' },
 ];
+
+/** Numbers for the hero stats strip. From Anand's LinkedIn profile (Dec 2026). */
+export const stats = [
+  { value: '4+', label: 'years in DevOps and cloud' },
+  { value: '3x', label: 'AWS Certified' },
+  { value: '30+', label: 'DevOps interviews conducted' },
+  { value: '4.7k+', label: 'LinkedIn followers' },
+];
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  issued?: string;
+  expires?: string;
+  credentialId?: string;
+}
+
+export const certifications: Certification[] = [
+  // TODO: Anand to list the three AWS certifications (names and dates); LinkedIn only says "3x AWS Certified".
+  { name: '3x AWS Certified', issuer: 'Amazon Web Services' },
+  { name: 'Google Certified Educator Level 1', issuer: 'Google for Education', issued: 'May 2026', expires: 'May 2029', credentialId: '182809364' },
+  { name: 'Gemini Certified Faculty', issuer: 'Google for Education', issued: 'May 2026', expires: 'May 2029', credentialId: '183051529' },
+];
+
+export const certificationsUrl = 'https://www.linkedin.com/in/itanand/details/certifications/';
 
 export const services = [
   { title: 'Platform engineering', text: 'I build internal tools and self-service capabilities that make infrastructure and application management simpler.' },
@@ -97,12 +121,12 @@ export const internships = ['CCTech', 'Varada', 'Zenrays', 'WERP India'];
 /** Title and description for every fixed page. Also used to generate the social preview images. */
 export const pages = {
   home: { path: '/', title: 'Anand (itanand), Sr. DevOps Engineer', description: 'Sr. DevOps and platform engineer working with AWS, Kubernetes, Terraform and Frappe/ERPNext infrastructure. 3x AWS Certified. See my work, talks and articles.' },
-  about: { path: '/about/', title: 'About', description: 'Who Anand is: Sr. DevOps Engineer, Top Rated Upwork freelancer and founder of Unusual Engineer. Bio, expertise and experience timeline.' },
+  about: { path: '/about/', title: 'About', description: 'Who Anand is: Sr. DevOps and platform engineer, 3x AWS Certified, speaker and founder of Unusual Engineer. Bio, expertise and experience timeline.' },
   work: { path: '/work/', title: 'Work', description: 'Projects and open-source contributions by Anand, with the problem, approach and outcome of each one.' },
   writing: { path: '/writing/', title: 'Writing', description: 'Articles by Anand on DevOps, AI, security and Forward Deployed Engineering.' },
   talks: { path: '/talks/', title: 'Talks', description: 'Talks, workshops and Unusual Engineer videos by Anand.' },
   resources: { path: '/resources/', title: 'Resources', description: 'Resources picked by Anand for DevOps, AWS, security, interview prep and freelancing.' },
-  contact: { path: '/contact/', title: 'Contact', description: 'Get in touch with Anand by email or LinkedIn, or start a project on Upwork.' },
+  contact: { path: '/contact/', title: 'Contact', description: 'Get in touch with Anand by email at hey.itanand@gmail.com or on LinkedIn.' },
 } as const;
 
 export const nav = [pages.about, pages.work, pages.writing, pages.talks, pages.resources, pages.contact];

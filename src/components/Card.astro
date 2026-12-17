@@ -10,11 +10,13 @@ interface Props {
   /** Name of the other site, when the card links away. */
   external?: string | undefined;
   heading?: 'h2' | 'h3' | 'h4';
+  /** Gradient border, for highlighted items. */
+  featured?: boolean;
 }
-const { title, href, text, meta, tags = [], external, heading: Heading = 'h3' } = Astro.props;
+const { title, href, text, meta, tags = [], external, heading: Heading = 'h3', featured = false } = Astro.props;
 ---
 
-<article class="card card-link flex h-full flex-col">
+<article class:list={['card card-link flex h-full flex-col', featured && 'card-featured']}>
   {meta && <p class="mb-2 font-mono text-xs text-muted">{meta}</p>}
   <Heading class="text-lg [overflow-wrap:anywhere]">
     <a href={href} class="after:absolute after:inset-0 after:rounded-xl">
